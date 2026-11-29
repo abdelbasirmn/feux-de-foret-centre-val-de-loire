@@ -231,11 +231,14 @@ def empreinte_md5(chemin):
     return h.hexdigest()
 
 
-def enregistrer_dans_manifeste(chemin, debut, fin, resultats, origine, date_telechargement=""):
-    """Ajoute ou remplace la ligne du fichier dans le manifeste (1 ligne = 1 fichier)."""
+def enregistrer_dans_manifeste(chemin, debut, fin, resultats, origine, date_telechargement="",
+                               nom_fichier=None):
+    """Ajoute ou remplace la ligne du fichier dans le manifeste (1 ligne = 1 fichier).
+    `nom_fichier` permet de garder le nom final meme quand le fichier controle est
+    encore un `.part` (cas d'un echec : on garde une seule ligne par annee)."""
     chemin = Path(chemin)
     ligne = {
-        "fichier": chemin.name,
+        "fichier": nom_fichier or chemin.name,
         "chemin": chemin.relative_to(RACINE).as_posix(),
         "debut": debut.isoformat(),
         "fin": fin.isoformat(),
