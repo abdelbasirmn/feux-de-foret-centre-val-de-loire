@@ -1,3 +1,4 @@
 fichier;chemin;debut;fin;origine;date_telechargement;taille_octets;md5;date_controle;statut;detail_echecs;remarques
+cems-fire-hist_v4-1_cvl_7idx_2024.grib;data/brutes/copernicus/cems-fire-hist_v4-1_cvl_7idx_2024.grib;2024-01-01;2024-12-31;EWDS;2026-11-30 00:07;1065042;f9c4f26e5032dea1e25b5bad4c031c58;2026-11-30;OK;;
 936ba94bf6f92dd937c247c733c78419 (1).grib;data/raw/copernicus/936ba94bf6f92dd937c247c733c78419 (1).grib;2025-01-01;2025-06-30;Requete EWDS du 20/11/2026 (exploration V0);;1031654;ae20f9c83097e13c67b48c7cce54406a;2026-11-29;OK;;Variables en plus : 7 ignorees : buinfdr, drtmrk, ercnfdr, fdimrk, icnfdr, kbdi, scnfdr
 82ed0e77832c9b72adfc8d0f7b7ae554 (1).grib;data/raw/copernicus/82ed0e77832c9b72adfc8d0f7b7ae554 (1).grib;2025-07-01;2025-12-31;Requete EWDS du 20/11/2026 (exploration V0);;536360;137ba910f6d3ff2545ceabb09a512170;2026-11-29;OK;;
