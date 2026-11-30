@@ -1,0 +1,25 @@
+BDIFF 2025, departement 45 : 9 feux, 167.912 ha
+Meteo des forets 2025, departement 45 : 120 bulletins
+
+Table : 120 jours, du 2025-06-04 au 2025-10-01, dont 6 avec feu
+Couverture BDIFF : 120 jours confirmés, 0 jours non confirmés.
+Couverture déclarée : 2025-01-01 au 2025-12-31. Référence : Export BDIFF Incendies.csv (dep. 45, type F, alertes 2015-01-01 a 2025-12-31, 135 feux) ; lignes 2025 identiques a l'extraction BDIFF du 28/11/2026 et au total du site consulte le 29/11/2026 (9 feux, 167,912 ha)
+
+Répartition par niveau J1 sur les jours à couverture BDIFF confirmée :
+           jours  jours_avec_feu  feux
+niveau_j1                             
+1             91               0     0
+2             27               5     8
+3              2               1     1
+
+Controles :
+  [OK] Une seule ligne par jour
+  [OK] Aucun jour manquant dans le calendrier
+  [OK] Niveau J1 renseigne pour chaque jour
+  [OK] Niveaux J1 compris entre 1 et 4
+  [OK] Tous les feux 2025 sont dans la periode
+  [OK] Nombre de feux conserve
+  [OK] Surface conservee
+  [OK] Aucun zéro hors couverture BDIFF confirmée
+
+Table ecrite : resultats\mart_risque_departement_jour_45_2025.csv
