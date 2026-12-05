@@ -1,0 +1,39 @@
+table Departements
+	lineageTag: 79e9cacd-aefc-433f-9934-db531eff0716
+
+	column 'Code département'
+		dataType: string
+		lineageTag: da0f853e-9833-4f02-9bdb-d27a20937c8f
+		summarizeBy: none
+		sourceColumn: Code département
+
+	column 'Nom du département'
+		dataType: string
+		lineageTag: e907ac38-ac4d-4996-9bf1-783634bcc5b8
+		summarizeBy: none
+		sourceColumn: Nom du département
+
+	column Zone
+		dataType: string
+		lineageTag: 2d2d0013-077b-4e33-8712-34f5c85e2bbf
+		summarizeBy: none
+		sourceColumn: Zone
+
+	partition Departements = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Code département" = text, #"Nom du département" = text, Zone = text],
+				        {
+				            {"18", "Cher", "Centre-Val de Loire"},
+				            {"28", "Eure-et-Loir", "Centre-Val de Loire"},
+				            {"36", "Indre", "Centre-Val de Loire"},
+				            {"37", "Indre-et-Loire", "Centre-Val de Loire"},
+				            {"41", "Loir-et-Cher", "Centre-Val de Loire"},
+				            {"45", "Loiret", "Centre-Val de Loire"}
+				        }
+				    )
+				in
+				    Source
+

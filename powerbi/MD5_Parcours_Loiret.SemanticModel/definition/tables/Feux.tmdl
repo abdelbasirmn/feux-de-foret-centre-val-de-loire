@@ -1,0 +1,206 @@
+table Feux
+	lineageTag: 04762108-c961-4c51-ba87-ad082ee80692
+
+	measure Nb_feux = COUNTROWS(Feux)
+		formatString: #,0
+		lineageTag: 71207106-9467-4f6e-b0b1-fe4e2d1c96e4
+
+	measure Surface_brûlée(ha) = SUM(Feux[Surface (ha)])
+		formatString: #,0.0
+		lineageTag: 5f8f05d4-1b03-4a82-9d11-e73f9c819ec8
+
+	measure Surface_moyenne(ha) = DIVIDE([Surface_brûlée(ha)], [Nb_feux])
+		formatString: #,0.0
+		lineageTag: da64bdde-c8a5-451e-a284-77ed49821ede
+
+	measure 'Part causes humaines' =
+			DIVIDE(
+			    CALCULATE(
+			        [Nb_feux],
+			        Feux[Nature] IN {
+			            "Malveillance",
+			            "Involontaire (particulier)",
+			            "Involontaire (travaux)"
+			        }
+			    ),
+			    [Nb_feux]
+			)
+		formatString: 0.0%
+		lineageTag: 45b99c30-56f3-43ba-bde6-2ed5838456cd
+
+	measure 'Surface moy. (ha)' =
+			VAR Annee = SELECTEDVALUE(Calendrier[Année])
+			RETURN IF(NOT ISBLANK(Annee),
+			    AVERAGEX(
+			        FILTER(ALL(Calendrier[Année]), Calendrier[Année] >= Annee - 10 && Calendrier[Année] < Annee),
+			        VAR AnneeReference = Calendrier[Année]
+			        RETURN CALCULATE([Surface_brûlée(ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = AnneeReference)
+			    )
+			)
+		formatString: #,0.0
+		lineageTag: 4c9ea7e6-9bdf-4fdb-9c6b-33512b791a19
+
+	measure 'Surface N-1 (ha)' =
+			CALCULATE(
+			    [Surface_brûlée(ha)],
+			    SAMEPERIODLASTYEAR(Calendrier[Date])
+			)
+		formatString: #,0.0
+		lineageTag: 322ecf31-ddfe-4f3e-8205-c48d0d6d96cd
+
+	measure 'Écart vs moyenne' =
+			DIVIDE(
+			    [Surface_brûlée(ha)] - [Surface moy. (ha)],
+			    [Surface moy. (ha)]
+			)
+		formatString: 0.0%
+		lineageTag: 82a09d9d-8269-4155-9983-eeceb12dbb76
+
+	measure 'Nombre de feux ≥ 1 ha' =
+			CALCULATE(
+			    [Nb_feux],
+			    Feux[Surface (ha)] >= 1
+			)
+		formatString: #,0
+		lineageTag: 4a87ecb5-76f7-42c4-aa94-3931f26e0f6a
+
+	measure 'Couleur écart' =
+			IF(
+			    [Écart vs moyenne] > 0.1,
+			    "#E8590C",
+			    "#9AA0A6"
+			)
+		lineageTag: 05caa4a4-5419-4402-8f14-b8270ae77cd8
+
+	measure Titre = "Top 5 des communes · " & SELECTEDVALUE(Departements[Nom du département], "tous départements") & " · " & FORMAT([Surface_brûlée(ha)], "0.0") & " ha"
+		lineageTag: c0eccbb8-ed92-4721-b3b3-d00b708d8d4a
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 78bd55bd-8d7b-4132-af1b-f8bd49a50dd9
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Numéro
+		dataType: string
+		lineageTag: dd3c967c-874f-4343-94d9-389d9030943f
+		summarizeBy: none
+		sourceColumn: Numéro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Département
+		dataType: string
+		lineageTag: 400d3cc0-8736-4810-9eab-6f50607fac2b
+		summarizeBy: none
+		sourceColumn: Département
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code INSEE'
+		dataType: string
+		lineageTag: 617facf4-5739-4ceb-a0f0-2f3bdd4db4e3
+		summarizeBy: none
+		sourceColumn: Code INSEE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom de la commune'
+		dataType: string
+		lineageTag: 3dec1d10-80ea-4e34-88ae-02ffd46d02a0
+		summarizeBy: none
+		sourceColumn: Nom de la commune
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de première alerte'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d65a8703-babf-4916-88ec-1952acc87346
+		summarizeBy: none
+		sourceColumn: Date de première alerte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1d959094-af16-47ec-997d-adb21ddb5717
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Numéro mois'
+		dataType: int64
+		formatString: 0
+		lineageTag: f55e6af9-a5e5-49d9-aebe-50a8253605b1
+		summarizeBy: none
+		sourceColumn: Numéro mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Surface (ha)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e8e89c8b-c6fc-4e26-9271-48f546c6dc68
+		summarizeBy: sum
+		sourceColumn: Surface (ha)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Surface forêt (ha)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2e7126df-abe6-431a-90fe-34d12e066851
+		summarizeBy: sum
+		sourceColumn: Surface forêt (ha)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Précision des surfaces'
+		dataType: string
+		lineageTag: 93c0ecb3-99a1-46f0-94ef-13cf0540e66d
+		summarizeBy: none
+		sourceColumn: Précision des surfaces
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nature
+		dataType: string
+		lineageTag: 44b190f7-3d58-4605-9e1b-111f31f519aa
+		summarizeBy: none
+		sourceColumn: Nature
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Niveau J1 du jour'
+		dataType: int64
+		formatString: 0
+		lineageTag: a0954f86-0154-4481-b58c-2fba614be4d3
+		summarizeBy: none
+		sourceColumn: Niveau J1 du jour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Feux = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDepot & "\resultats\gold_feux_loiret.csv"), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"annee", Int64.Type}, {"numero", type text}, {"code_insee", type text}, {"commune", type text}, {"date_heure_alerte", type datetime}, {"date_alerte", type date}, {"mois", Int64.Type}, {"surface_ha", type number}, {"surface_foret_ha", type number}, {"precision_surfaces", type text}, {"nature", type text}, {"niveau_j1_du_jour", Int64.Type}}, "fr-FR"),
+				    Departement = Table.AddColumn(Types, "Département", each "45", type text),
+				    NatureInconnue = Table.ReplaceValue(Departement, "", "Inconnue", Replacer.ReplaceValue, {"nature"}),
+				    Renommees = Table.RenameColumns(NatureInconnue, {{"annee", "Année"}, {"numero", "Numéro"}, {"code_insee", "Code INSEE"}, {"commune", "Nom de la commune"}, {"date_heure_alerte", "Date de première alerte"}, {"date_alerte", "Date"}, {"mois", "Numéro mois"}, {"surface_ha", "Surface (ha)"}, {"surface_foret_ha", "Surface forêt (ha)"}, {"precision_surfaces", "Précision des surfaces"}, {"nature", "Nature"}, {"niveau_j1_du_jour", "Niveau J1 du jour"}}),
+				    Colonnes = Table.SelectColumns(Renommees, {"Année", "Numéro", "Département", "Code INSEE", "Nom de la commune", "Date de première alerte", "Date", "Numéro mois", "Surface (ha)", "Surface forêt (ha)", "Précision des surfaces", "Nature", "Niveau J1 du jour"})
+				in
+				    Colonnes
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,8 @@
+relationship b319b61f-0a26-57d1-85fd-ee3754079a64
+	fromColumn: Feux.Département
+	toColumn: Departements.'Code département'
+
+relationship 6b0f5c41-d403-5288-b55b-7edbe16e2491
+	fromColumn: Feux.Date
+	toColumn: Calendrier.Date
+
