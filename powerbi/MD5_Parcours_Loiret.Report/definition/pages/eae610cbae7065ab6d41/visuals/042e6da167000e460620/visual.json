@@ -6,28 +6,64 @@
     "y": 595.378452677052,
     "z": 3001,
     "height": 30,
-    "width": 705.55555555555554,
+    "width": 705.5555555555555,
     "tabOrder": 3001
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feux"
+                    }
+                  },
+                  "Property": "Texte mois surface"
+                }
+              },
+              "queryRef": "Feux.Texte mois surface",
+              "nativeQueryRef": "Texte mois surface"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
-      "general": [
+      "labels": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "Le mois de juillet est le mois avec plus de surface brulée en 2025 pour le Var.",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "12pt"
-                    }
-                  }
-                ]
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
               }
-            ]
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

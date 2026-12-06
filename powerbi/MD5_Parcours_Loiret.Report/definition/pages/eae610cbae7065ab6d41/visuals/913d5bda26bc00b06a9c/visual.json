@@ -3,31 +3,67 @@
   "name": "913d5bda26bc00b06a9c",
   "position": {
     "x": 54.289828511585284,
-    "y": 953.69132085351487,
+    "y": 953.6913208535149,
     "z": 3002,
-    "height": 81.434742767377926,
-    "width": 694.90980494829171,
+    "height": 81.43474276737793,
+    "width": 694.9098049482917,
     "tabOrder": 3002
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feux"
+                    }
+                  },
+                  "Property": "Texte département"
+                }
+              },
+              "queryRef": "Feux.Texte département",
+              "nativeQueryRef": "Texte département"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
-      "general": [
+      "labels": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": " Var est le  département le plus affecté par les incendies : 481 feux , 829 surfaces brulées, ou 62.79 % d'entre elles sont survenues pour causes humaines. ",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "12pt"
-                    }
-                  }
-                ]
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
               }
-            ]
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

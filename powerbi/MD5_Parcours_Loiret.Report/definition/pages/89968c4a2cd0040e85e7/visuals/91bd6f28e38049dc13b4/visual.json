@@ -23,12 +23,11 @@
                       "Entity": "Feux"
                     }
                   },
-                  "Property": "Nb_feux"
+                  "Property": "Nombre de feux"
                 }
               },
-              "queryRef": "Feux.Nb_feux",
-              "nativeQueryRef": "Nb_feux",
-              "format": "0.00"
+              "queryRef": "Feux.Nombre de feux",
+              "nativeQueryRef": "Nombre de feux"
             }
           ]
         }
@@ -43,7 +42,7 @@
                     "Entity": "Feux"
                   }
                 },
-                "Property": "Nb_feux"
+                "Property": "Nombre de feux"
               }
             },
             "direction": "Descending"

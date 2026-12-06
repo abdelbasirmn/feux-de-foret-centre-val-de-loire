@@ -10,92 +10,60 @@
     "tabOrder": 4000
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feux"
+                    }
+                  },
+                  "Property": "Texte analyse comparative"
+                }
+              },
+              "queryRef": "Feux.Texte analyse comparative",
+              "nativeQueryRef": "Texte analyse comparative"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
-      "general": [
+      "labels": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "Les causes humaines représentent 62,36 % des incendies recensés. Cela montre l’importance de la sensibilisation et de la prévention auprès de la population",
-                    "textStyle": {
-                      "fontSize": "18pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "23,10 % des incendies sont de cause inconnue. Cette proportion limite notre capacité à identifier précisément les facteurs responsables des départs de feu..",
-                    "textStyle": {
-                      "fontSize": "18pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "En 2025, environ 194 hectares ont brûlé dans le Var, contre 59,82 hectares en 2024. La surface brûlée est supérieure de 175 % à la moyenne des années 2016 à 2024, qui est de 70,52 hectares. L’année 2025 se distingue donc par des incendies ayant parcouru des surfaces particulièrement importantes.",
-                    "textStyle": {
-                      "fontSize": "18pt"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
-                  }
-                ]
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
               }
-            ]
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

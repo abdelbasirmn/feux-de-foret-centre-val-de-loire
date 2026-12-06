@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "eae610cbae7065ab6d41",
-  "displayName": "Niveau avancé - Hierarchie",
+  "displayName": "Q01 · Où renforcer : communes et mois",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920

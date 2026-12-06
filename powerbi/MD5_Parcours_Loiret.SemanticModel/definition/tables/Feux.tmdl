@@ -1,29 +1,186 @@
 table Feux
 	lineageTag: 04762108-c961-4c51-ba87-ad082ee80692
 
-	measure Nb_feux = COUNTROWS(Feux)
+	measure 'Surface brûlée' = FORMAT([Surface brûlée (ha)], "#,0.0") & " ha"
+		lineageTag: 071fda09-6851-4c01-824f-cf7bffa5aa03
+
+	measure 'Texte période' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Calendrier[Année]), "@n", [Nombre de feux]), [@n] > 0)
+			VAR a1 = MINX(t, Calendrier[Année])
+			VAR a2 = MAXX(t, Calendrier[Année])
+			VAR nbAns = COUNTROWS(t)
+			VAR top1 = TOPN(1, t, [@n], DESC, Calendrier[Année], DESC)
+			RETURN
+			    IF(
+			        ISBLANK(a1),
+			        "Aucun feu pour cette sélection.",
+			        FORMAT([Nombre de feux], "#,0") & " feux de " & a1 & " à " & a2 & " (" & nbAns & " années avec des feux enregistrés), soit "
+			            & FORMAT(DIVIDE([Nombre de feux], nbAns), "#,0.0") & " feux par an en moyenne. Année la plus chargée : "
+			            & MAXX(top1, Calendrier[Année]) & " (" & MAXX(top1, [@n]) & " feux)."
+			    )
+		lineageTag: 426986ec-0d3b-483a-af9a-54239fe5300b
+
+	measure 'Texte cause' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Feux[Nature]), "@n", [Nombre de feux]), Feux[Nature] <> "Inconnue" && [@n] > 0)
+			VAR top1 = TOPN(1, t, [@n], DESC, Feux[Nature], ASC)
+			VAR pInc = DIVIDE(CALCULATE([Nombre de feux], Feux[Nature] = "Inconnue"), [Nombre de feux])
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucune cause connue pour cette sélection.",
+			        "Cause connue la plus fréquente : " & MAXX(top1, Feux[Nature]) & " (" & MAXX(top1, [@n]) & " feux). Cause inconnue pour "
+			            & FORMAT(pInc, "0.0 %") & " des feux."
+			    )
+		lineageTag: 2a2de1b8-aab3-471b-9054-c4a16686fd94
+
+	measure 'Texte département' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Departements[Nom du département]), "@n", [Nombre de feux], "@s", [Surface brûlée (ha)]), [@n] > 0)
+			VAR top1 = TOPN(1, t, [@n], DESC, Departements[Nom du département], ASC)
+			VAR dep = MAXX(top1, Departements[Nom du département])
+			VAR pHum = CALCULATE([Part causes humaines], Departements[Nom du département] = dep)
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucun feu pour cette sélection.",
+			        dep & " : " & FORMAT(MAXX(top1, [@n]), "#,0") & " feux, " & FORMAT(MAXX(top1, [@s]), "#,0.0")
+			            & " ha brûlés, dont " & FORMAT(pHum, "0.0 %") & " de feux de cause humaine connue."
+			    )
+		lineageTag: 94b7aa2e-0da0-4591-b3e9-c0343f1214f3
+
+	measure 'Texte mois' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Calendrier[Mois]), "@n", [Nombre de feux]), [@n] > 0)
+			VAR top1 = TOPN(1, t, [@n], DESC, Calendrier[Mois], ASC)
+			VAR pEte = DIVIDE(CALCULATE([Nombre de feux], Calendrier[Numéro mois] IN {6, 7, 8}), [Nombre de feux])
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucun feu pour cette sélection.",
+			        "Le mois de " & MAXX(top1, Calendrier[Mois]) & " concentre le plus de départs de feu (" & MAXX(top1, [@n]) & " feux, "
+			            & FORMAT(DIVIDE(MAXX(top1, [@n]), [Nombre de feux]), "0.0 %") & "). Juin, juillet et août réunissent "
+			            & FORMAT(pEte, "0.0 %") & " des feux."
+			    )
+		lineageTag: 9be820ad-bf77-406b-a6d5-f2316b305727
+
+	measure 'Texte mois surface' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Calendrier[Mois]), "@s", [Surface brûlée (ha)]), [@s] > 0)
+			VAR top1 = TOPN(1, t, [@s], DESC, Calendrier[Mois], ASC)
+			VAR an = IF(HASONEVALUE(Calendrier[Année]), " en " & VALUES(Calendrier[Année]), " sur toute la période")
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucune surface brûlée pour cette sélection.",
+			        "Le mois de " & MAXX(top1, Calendrier[Mois]) & " a la plus grande surface brûlée" & an & " : "
+			            & FORMAT(MAXX(top1, [@s]), "#,0.0") & " ha."
+			    )
+		lineageTag: 51b241dd-ec6f-44d9-a406-6e8aa849af23
+
+	measure 'Texte commune' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Feux[Nom de la commune]), "@s", [Surface brûlée (ha)], "@n", [Nombre de feux]), [@s] > 0)
+			VAR top1 = TOPN(1, t, [@s], DESC, Feux[Nom de la commune], ASC)
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucune commune touchée pour cette sélection.",
+			        MAXX(top1, Feux[Nom de la commune]) & " est la commune la plus touchée : " & FORMAT(MAXX(top1, [@s]), "#,0.0")
+			            & " ha brûlés en " & MAXX(top1, [@n]) & " feu(x)."
+			    )
+		lineageTag: 8051d6a4-3c30-4a26-976e-2bef97388e3a
+
+	measure 'Texte top 5 communes' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Feux[Nom de la commune]), "@s", [Surface brûlée (ha)]), [@s] > 0)
+			VAR top5 = TOPN(5, t, [@s], DESC, Feux[Nom de la commune], ASC)
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucune commune touchée pour cette sélection.",
+			        "Les 5 communes les plus touchées (surface brûlée) : "
+			            & CONCATENATEX(top5, Feux[Nom de la commune] & " (" & FORMAT([@s], "#,0.0") & " ha)", ", ", [@s], DESC) & "."
+			    )
+		lineageTag: 61adb8ad-f869-41d0-a995-8cf47ef6ffdc
+
+	measure 'Texte plus grand feu' =
+			VAR top1 = TOPN(1, Feux, Feux[Surface (ha)], DESC, Feux[Date de première alerte], ASC)
+			VAR dep = SELECTEDVALUE(Departements[Nom du département], "sélection")
+			RETURN
+			    IF(
+			        ISEMPTY(top1),
+			        "Aucun feu pour cette sélection.",
+			        "Plus grand feu (" & dep & ") : " & MAXX(top1, Feux[Nom de la commune]) & ", le "
+			            & FORMAT(MAXX(top1, Feux[Date de première alerte]), "d mmmm yyyy") & ", " & FORMAT(MAXX(top1, Feux[Surface (ha)]), "#,0.0") & " ha."
+			    )
+		lineageTag: 4c5a9613-8c1d-4fe4-93b9-167fdd1eea76
+
+	measure 'Année analysée' = SELECTEDVALUE(Calendrier[Année], CALCULATE(MAX(Feux[Année]), REMOVEFILTERS(Calendrier)))
+		formatString: 0
+		lineageTag: a482e49b-faf0-484a-9152-b4605b233fd5
+
+	measure 'Texte comparaison annuelle' =
+			VAR an = [Année analysée]
+			VAR dep = SELECTEDVALUE(Departements[Nom du département], "sélection")
+			VAR s = CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = an)
+			VAR sPrec = CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = an - 1)
+			VAR moy = CALCULATE([Surface moy. (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = an)
+			VAR a0 = CALCULATE(MIN(Feux[Année]), REMOVEFILTERS(Calendrier), Calendrier[Année] < an, Calendrier[Année] >= an - 10)
+			VAR ecart = DIVIDE(s - moy, moy)
+			RETURN
+			    "En " & an & " (" & dep & "), " & FORMAT(s + 0, "#,0.0") & " ha ont brûlé"
+			        & IF(ISBLANK(sPrec), " ; aucun feu enregistré dans l'export pour " & (an - 1), ", contre " & FORMAT(sPrec, "#,0.0") & " ha en " & (an - 1))
+			        & IF(ISBLANK(moy), ".", ". Moyenne des années " & a0 & " à " & (an - 1) & " ayant des feux enregistrés : " & FORMAT(moy, "#,0.0")
+			            & " ha, soit un écart de " & FORMAT(ecart, "+0.0 %;-0.0 %") & ".")
+		lineageTag: ea8eb3b5-24e3-45d8-a028-d0ca049dfbcd
+
+	measure 'Texte causes' =
+			"Les causes humaines connues (malveillance, imprudence de particuliers, travaux) représentent " & FORMAT([Part causes humaines] + 0, "0.0 %")
+			    & " des feux ; " & FORMAT([Part causes inconnues] + 0, "0.0 %") & " sont de cause inconnue, ce qui limite l'analyse des facteurs de départ."
+		lineageTag: ea822376-e353-4173-aba5-84c8c36d04e3
+
+	measure 'Texte analyse comparative' = [Texte causes] & " " & [Texte comparaison annuelle]
+		lineageTag: 17d3f496-a198-453a-89e6-4615d00423a5
+
+	measure 'Texte synthèse' =
+			VAR an = [Année analysée]
+			VAR dep = SELECTEDVALUE(Departements[Nom du département], "la sélection")
+			VAR s = CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = an)
+			VAR moy = CALCULATE([Surface moy. (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = an)
+			VAR ecart = DIVIDE(s - moy, moy)
+			RETURN
+			    IF(
+			        ISBLANK(moy),
+			        "Pas de moyenne historique disponible pour " & an & ".",
+			        "En " & an & ", la surface brûlée (" & dep & ") est " & IF(ecart >= 0, "supérieure", "inférieure") & " de "
+			            & FORMAT(ABS(ecart), "0.0 %") & " à sa moyenne des années précédentes."
+			    )
+		lineageTag: 967d78ac-3692-4619-98ce-bcd9043a11ce
+
+	measure 'Texte période de comparaison' =
+			VAR an = [Année analysée]
+			VAR a0 = CALCULATE(MIN(Feux[Année]), REMOVEFILTERS(Calendrier), Calendrier[Année] < an, Calendrier[Année] >= an - 10)
+			RETURN "Comparaison avec la moyenne annuelle des années " & a0 & " à " & (an - 1) & " ayant des feux enregistrés."
+		lineageTag: 302c5135-836f-47d0-b660-cd4a18996d66
+
+	measure 'Nombre de feux' = COUNTROWS(Feux)
 		formatString: #,0
 		lineageTag: 71207106-9467-4f6e-b0b1-fe4e2d1c96e4
 
-	measure Surface_brûlée(ha) = SUM(Feux[Surface (ha)])
+	measure 'Surface brûlée (ha)' = SUM(Feux[Surface (ha)])
 		formatString: #,0.0
 		lineageTag: 5f8f05d4-1b03-4a82-9d11-e73f9c819ec8
 
-	measure Surface_moyenne(ha) = DIVIDE([Surface_brûlée(ha)], [Nb_feux])
+	measure 'Surface moyenne par feu (ha)' = DIVIDE([Surface brûlée (ha)], [Nombre de feux])
 		formatString: #,0.0
 		lineageTag: da64bdde-c8a5-451e-a284-77ed49821ede
 
 	measure 'Part causes humaines' =
 			DIVIDE(
 			    CALCULATE(
-			        [Nb_feux],
+			        [Nombre de feux],
 			        Feux[Nature] IN {
 			            "Malveillance",
 			            "Involontaire (particulier)",
 			            "Involontaire (travaux)"
 			        }
 			    ),
-			    [Nb_feux]
+			    [Nombre de feux]
 			)
 		formatString: 0.0%
 		lineageTag: 45b99c30-56f3-43ba-bde6-2ed5838456cd
@@ -34,7 +191,7 @@ table Feux
 			    AVERAGEX(
 			        FILTER(ALL(Calendrier[Année]), Calendrier[Année] >= Annee - 10 && Calendrier[Année] < Annee),
 			        VAR AnneeReference = Calendrier[Année]
-			        RETURN CALCULATE([Surface_brûlée(ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = AnneeReference)
+			        RETURN CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = AnneeReference)
 			    )
 			)
 		formatString: #,0.0
@@ -42,7 +199,7 @@ table Feux
 
 	measure 'Surface N-1 (ha)' =
 			CALCULATE(
-			    [Surface_brûlée(ha)],
+			    [Surface brûlée (ha)],
 			    SAMEPERIODLASTYEAR(Calendrier[Date])
 			)
 		formatString: #,0.0
@@ -50,7 +207,7 @@ table Feux
 
 	measure 'Écart vs moyenne' =
 			DIVIDE(
-			    [Surface_brûlée(ha)] - [Surface moy. (ha)],
+			    [Surface brûlée (ha)] - [Surface moy. (ha)],
 			    [Surface moy. (ha)]
 			)
 		formatString: 0.0%
@@ -58,7 +215,7 @@ table Feux
 
 	measure 'Nombre de feux ≥ 1 ha' =
 			CALCULATE(
-			    [Nb_feux],
+			    [Nombre de feux],
 			    Feux[Surface (ha)] >= 1
 			)
 		formatString: #,0
@@ -72,7 +229,7 @@ table Feux
 			)
 		lineageTag: 05caa4a4-5419-4402-8f14-b8270ae77cd8
 
-	measure Titre = "Top 5 des communes · " & SELECTEDVALUE(Departements[Nom du département], "tous départements") & " · " & FORMAT([Surface_brûlée(ha)], "0.0") & " ha"
+	measure Titre = "Top 5 des communes · " & SELECTEDVALUE(Departements[Nom du département], "tous départements") & " · " & FORMAT([Surface brûlée (ha)], "0.0") & " ha"
 		lineageTag: c0eccbb8-ed92-4721-b3b3-d00b708d8d4a
 
 	column Année

@@ -3,7 +3,7 @@
   "name": "d8721e07d5dd676da178",
   "position": {
     "x": 0,
-    "y": 588.52173913043475,
+    "y": 588.5217391304348,
     "z": 0,
     "height": 492.52173913043475,
     "width": 1189.5652173913043,
@@ -37,11 +37,11 @@
                       "Entity": "Feux"
                     }
                   },
-                  "Property": "Surface_brûlée(ha)"
+                  "Property": "Surface brûlée (ha)"
                 }
               },
-              "queryRef": "Feux.Surface_brûlée(ha)",
-              "nativeQueryRef": "Surface_brûlée(ha)"
+              "queryRef": "Feux.Surface brûlée (ha)",
+              "nativeQueryRef": "Surface brûlée (ha)"
             },
             {
               "field": {

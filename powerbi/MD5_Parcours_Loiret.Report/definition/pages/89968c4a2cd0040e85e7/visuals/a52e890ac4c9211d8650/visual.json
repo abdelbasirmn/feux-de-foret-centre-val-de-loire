@@ -5,7 +5,7 @@
     "x": 0,
     "y": 1093.0909090909092,
     "z": 7000,
-    "height": 410.18181818181819,
+    "height": 410.1818181818182,
     "width": 682.909090909091,
     "tabOrder": 7000
   },
@@ -42,11 +42,11 @@
                       "Entity": "Feux"
                     }
                   },
-                  "Property": "Nb_feux"
+                  "Property": "Nombre de feux"
                 }
               },
-              "queryRef": "Feux.Nb_feux",
-              "nativeQueryRef": "Nb_feux"
+              "queryRef": "Feux.Nombre de feux",
+              "nativeQueryRef": "Nombre de feux"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Feux"
                   }
                 },
-                "Property": "Nb_feux"
+                "Property": "Nombre de feux"
               }
             },
             "direction": "Descending"

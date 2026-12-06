@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d6865daa1290047ea046",
   "position": {
-    "x": 611.47826086956525,
+    "x": 611.4782608695652,
     "y": 0,
     "z": 4000,
     "height": 280,
@@ -23,12 +23,11 @@
                       "Entity": "Feux"
                     }
                   },
-                  "Property": "Surface_moyenne(ha)"
+                  "Property": "Surface moyenne par feu (ha)"
                 }
               },
-              "queryRef": "Feux.Surface_moyenne(ha)",
-              "nativeQueryRef": "Surface_moyenne(ha)",
-              "format": "0.00"
+              "queryRef": "Feux.Surface moyenne par feu (ha)",
+              "nativeQueryRef": "Surface moyenne par feu (ha)"
             }
           ]
         }
@@ -43,7 +42,7 @@
                     "Entity": "Feux"
                   }
                 },
-                "Property": "Surface_moyenne(ha)"
+                "Property": "Surface moyenne par feu (ha)"
               }
             },
             "direction": "Descending"

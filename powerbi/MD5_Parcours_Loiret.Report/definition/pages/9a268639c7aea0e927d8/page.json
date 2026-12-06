@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "9a268639c7aea0e927d8",
-  "displayName": "Niveau avancé - Fonction d'extraction (Détail)",
+  "displayName": "Détail des feux (extraction)",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,

@@ -3,10 +3,10 @@
   "name": "1ad6a66808a670d09924",
   "position": {
     "x": 108.33333333333334,
-    "y": 86.666666666666671,
+    "y": 86.66666666666667,
     "z": 0,
     "height": 280,
-    "width": 601.66666666666674,
+    "width": 601.6666666666667,
     "tabOrder": 0
   },
   "visual": {
@@ -42,11 +42,11 @@
                       "Entity": "Feux"
                     }
                   },
-                  "Property": "Surface_brûlée(ha)"
+                  "Property": "Surface brûlée (ha)"
                 }
               },
-              "queryRef": "Feux.Surface_brûlée(ha)",
-              "nativeQueryRef": "Surface_brûlée(ha)"
+              "queryRef": "Feux.Surface brûlée (ha)",
+              "nativeQueryRef": "Surface brûlée (ha)"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Feux"
                   }
                 },
-                "Property": "Surface_brûlée(ha)"
+                "Property": "Surface brûlée (ha)"
               }
             },
             "direction": "Descending"
@@ -147,7 +147,7 @@
                                 "Source": "f"
                               }
                             },
-                            "Property": "Surface_brûlée(ha)"
+                            "Property": "Surface brûlée (ha)"
                           }
                         }
                       }
@@ -201,7 +201,7 @@
                 "Entity": "Feux"
               }
             },
-            "Property": "Surface_brûlée(ha)"
+            "Property": "Surface brûlée (ha)"
           }
         },
         "type": "Advanced"
@@ -216,7 +216,7 @@
                 "Entity": "Feux"
               }
             },
-            "Property": "Surface_brûlée(ha)"
+            "Property": "Surface brûlée (ha)"
           }
         },
         "type": "Advanced",

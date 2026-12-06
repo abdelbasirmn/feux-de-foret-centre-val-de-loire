@@ -23,11 +23,11 @@
                       "Entity": "Feux"
                     }
                   },
-                  "Property": "Surface_brûlée(ha)"
+                  "Property": "Surface brûlée"
                 }
               },
-              "queryRef": "Feux.Surface_brûlée(ha)",
-              "nativeQueryRef": "Surface_brûlée(ha)"
+              "queryRef": "Feux.Surface brûlée",
+              "nativeQueryRef": "Surface brûlée"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "Feux"
                   }
                 },
-                "Property": "Surface_brûlée(ha)"
+                "Property": "Surface brûlée"
               }
             },
             "direction": "Descending"

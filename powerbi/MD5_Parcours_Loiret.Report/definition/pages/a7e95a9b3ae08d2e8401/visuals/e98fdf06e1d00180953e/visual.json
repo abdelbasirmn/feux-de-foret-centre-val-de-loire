@@ -3,31 +3,67 @@
   "name": "e98fdf06e1d00180953e",
   "position": {
     "x": 706.909090909091,
-    "y": 445.09090909090912,
+    "y": 445.0909090909091,
     "z": 7000,
     "height": 34.909090909090914,
-    "width": 516.65454545454554,
+    "width": 516.6545454545455,
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feux"
+                    }
+                  },
+                  "Property": "Texte période de comparaison"
+                }
+              },
+              "queryRef": "Feux.Texte période de comparaison",
+              "nativeQueryRef": "Texte période de comparaison"
+            }
+          ]
+        }
+      }
+    },
     "objects": {
-      "general": [
+      "labels": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "Comparaison avec la moyenne annuelle de 2016 à 2024 .",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "14pt"
-                    }
-                  }
-                ]
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
               }
-            ]
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

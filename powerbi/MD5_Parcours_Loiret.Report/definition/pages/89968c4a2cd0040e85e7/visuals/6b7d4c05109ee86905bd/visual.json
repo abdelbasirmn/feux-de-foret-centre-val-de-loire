@@ -3,10 +3,10 @@
   "name": "6b7d4c05109ee86905bd",
   "position": {
     "x": 1337.4545454545455,
-    "y": 702.54545454545462,
+    "y": 702.5454545454546,
     "z": 6000,
-    "height": 355.63636363636363,
-    "width": 691.63636363636363,
+    "height": 355.6363636363636,
+    "width": 691.6363636363636,
     "tabOrder": 6000
   },
   "visual": {
@@ -42,11 +42,11 @@
                       "Entity": "Feux"
                     }
                   },
-                  "Property": "Nb_feux"
+                  "Property": "Nombre de feux"
                 }
               },
-              "queryRef": "Feux.Nb_feux",
-              "nativeQueryRef": "Nb_feux"
+              "queryRef": "Feux.Nombre de feux",
+              "nativeQueryRef": "Nombre de feux"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "Feux"
                   }
                 },
-                "Property": "Nb_feux"
+                "Property": "Nombre de feux"
               }
             },
             "direction": "Descending"
