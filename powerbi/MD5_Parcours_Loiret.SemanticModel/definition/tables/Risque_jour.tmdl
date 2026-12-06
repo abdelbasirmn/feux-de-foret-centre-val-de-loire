@@ -51,9 +51,10 @@ table Risque_jour
 
 	measure 'Texte Q06' =
 			VAR s = [Valeur seuil]
+			VAR f = [Feux couverts]
 			RETURN
 			    "Renfort dès le niveau " & s & " : " & [Jours renforcés] & " jours mobilisés sur " & [Jours confirmés] & " ("
-			        & FORMAT([Part des jours mobilisés] + 0, "0.0 %") & "), " & [Feux couverts] & " feux couverts sur " & [Feux (jours confirmés)]
+			        & FORMAT([Part des jours mobilisés] + 0, "0.0 %") & "), " & f & IF(f > 1, " feux couverts", " feu couvert") & " sur " & [Feux (jours confirmés)]
 			        & " (" & FORMAT([Part des feux couverts] + 0, "0.0 %") & "). Saison 2025, Loiret."
 		lineageTag: c60585dd-0e61-4cd2-a07f-35b5573064c1
 
@@ -62,6 +63,9 @@ table Risque_jour
 			    & "Seule la saison 2025 a une couverture BDIFF confirmée (" & [Jours confirmés] & " jours, " & [Feux (jours confirmés)] & " feux) : "
 			    & "c'est une illustration de la méthode, pas une preuve du bon seuil. À consolider avec l'historique Copernicus et BDIFF sur plusieurs saisons."
 		lineageTag: 495c1eda-2080-4efa-894b-11025221de76
+
+	measure 'Titre tableau Q06' = "Jours et feux par niveau Météo des forêts annoncé la veille (J1) · Loiret, saison 2025"
+		lineageTag: 9e2268df-64a7-487c-a63d-d4f117c2fbe6
 
 	column Date
 		dataType: dateTime

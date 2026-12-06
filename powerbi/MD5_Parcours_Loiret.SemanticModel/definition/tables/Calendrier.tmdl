@@ -10,7 +10,7 @@ table Calendrier
 			    ),
 			    [Nombre de feux]
 			)
-		formatString: 0.0%
+		formatString: 0.0 %
 		lineageTag: 4705fe5f-9fdd-41c1-be7c-2f9c2fb7feaf
 
 	column Date
