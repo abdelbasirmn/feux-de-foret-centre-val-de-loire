@@ -6,7 +6,7 @@ le script les copie d'abord depuis le dossier indique par --brutes, puis lance
   1. scripts/pipeline_loiret_2025.py  (ticket #33, table jour x Loiret 2025)
   2. scripts/pipeline_medaillon.py    (Bronze -> Silver -> Gold, entrepot DuckDB)
 et ecrit tout dans journal_relance.txt : date, SHA Git teste, versions,
-commandes, sorties completes et empreintes MD5 des CSV produits.
+commandes, sorties completes et empreintes SHA-256 des CSV produits.
 
 Utilisation, depuis la racine du clone :
     python scripts/relancer_pipeline.py --brutes "C:/chemin/vers/brutes"
@@ -40,8 +40,8 @@ FICHIERS_BRUTS = ["bdiff/Incendies.csv", "météo-des-forêts/mdf_2024..csv",
                   "météo-des-forêts/mdf_2025..csv", "météo-des-forêts/mdf_2026..csv"]
 
 
-def md5(chemin):
-    return hashlib.md5(chemin.read_bytes()).hexdigest()
+def sha256(chemin):
+    return hashlib.sha256(chemin.read_bytes()).hexdigest()
 
 
 def main():
@@ -74,7 +74,7 @@ def main():
         cible = RACINE / "data" / "brutes" / relatif
         cible.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, cible)
-        noter(f"{relatif}  MD5 {md5(cible)}")
+        noter(f"{relatif}  SHA-256 {sha256(cible)}")
 
     succes = True
     for commande in COMMANDES:
@@ -88,7 +88,7 @@ def main():
 
     noter("\n--- CSV produits ---")
     for csv in sorted((RACINE / "resultats").glob("*.csv")):
-        noter(f"resultats/{csv.name}  MD5 {md5(csv)}")
+        noter(f"resultats/{csv.name}  SHA-256 {sha256(csv)}")
     noter(f"\nBilan : {'RELANCE REUSSIE' if succes else 'ECHEC'}")
 
     JOURNAL.write_text("\n".join(lignes) + "\n", encoding="utf-8")
