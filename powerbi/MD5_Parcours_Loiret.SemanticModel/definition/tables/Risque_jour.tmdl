@@ -1,0 +1,150 @@
+table Risque_jour
+	lineageTag: 5ddca67d-1f5a-4c2b-9d5a-71c0020fdd7d
+
+	measure 'Jours confirmés' = CALCULATE(COUNTROWS(Risque_jour), Risque_jour[Couverture BDIFF confirmée] = TRUE()) + 0
+		formatString: 0
+		lineageTag: 7137a8b9-9d76-4dbe-af5c-170e22de0806
+
+	measure 'Feux (jours confirmés)' = CALCULATE(SUM(Risque_jour[Nombre de feux]), Risque_jour[Couverture BDIFF confirmée] = TRUE()) + 0
+		formatString: 0
+		lineageTag: b00adc8e-65f0-4dba-8fcc-5595340ef3f0
+
+	measure 'Surface (jours confirmés) (ha)' = CALCULATE(SUM(Risque_jour[Surface (ha)]), Risque_jour[Couverture BDIFF confirmée] = TRUE()) + 0
+		formatString: #,0.0
+		lineageTag: 12c8e122-e651-4854-bd81-9c7502020522
+
+	measure 'Jours avec feu' = CALCULATE([Jours confirmés], Risque_jour[Jour avec feu] = TRUE()) + 0
+		formatString: 0
+		lineageTag: 52d52384-fb8a-46f8-a3b2-748fe112c90c
+
+	measure '% jours avec feu' = DIVIDE([Jours avec feu], [Jours confirmés])
+		formatString: 0.0 %
+		lineageTag: 52091b54-4fe7-41e0-80f9-c01af34e0dac
+
+	measure 'Feux pour 100 jours' = DIVIDE([Feux (jours confirmés)], [Jours confirmés]) * 100
+		formatString: #,0.0
+		lineageTag: 134a91c3-2264-4159-b986-6ac3a8ab37e6
+
+	measure 'Valeur seuil' = SELECTEDVALUE(Seuil[Seuil], 2)
+		formatString: 0
+		lineageTag: 368576cc-d79d-476d-b55b-64926486f88d
+
+	measure 'Jours renforcés' =
+			VAR s = [Valeur seuil]
+			RETURN CALCULATE([Jours confirmés], Risque_jour[Niveau J1] >= s) + 0
+		formatString: 0
+		lineageTag: 93bc4da2-3ae2-489c-89f2-09e965f8f119
+
+	measure 'Part des jours mobilisés' = DIVIDE([Jours renforcés], CALCULATE([Jours confirmés], REMOVEFILTERS(Risque_jour[Niveau J1], Risque_jour[Niveau J1 (libellé)])))
+		formatString: 0.0 %
+		lineageTag: 3518aecf-8141-43c1-87d8-5feae5b80ecb
+
+	measure 'Feux couverts' =
+			VAR s = [Valeur seuil]
+			RETURN CALCULATE([Feux (jours confirmés)], Risque_jour[Niveau J1] >= s) + 0
+		formatString: 0
+		lineageTag: fe0e979b-5714-4fd4-9fbd-42cc17e04865
+
+	measure 'Part des feux couverts' = DIVIDE([Feux couverts], CALCULATE([Feux (jours confirmés)], REMOVEFILTERS(Risque_jour[Niveau J1], Risque_jour[Niveau J1 (libellé)])))
+		formatString: 0.0 %
+		lineageTag: 1d9381b9-a313-433a-a5d9-1d764d838739
+
+	measure 'Texte Q06' =
+			VAR s = [Valeur seuil]
+			RETURN
+			    "Renfort dès le niveau " & s & " : " & [Jours renforcés] & " jours mobilisés sur " & [Jours confirmés] & " ("
+			        & FORMAT([Part des jours mobilisés] + 0, "0.0 %") & "), " & [Feux couverts] & " feux couverts sur " & [Feux (jours confirmés)]
+			        & " (" & FORMAT([Part des feux couverts] + 0, "0.0 %") & "). Saison 2025, Loiret."
+		lineageTag: c60585dd-0e61-4cd2-a07f-35b5573064c1
+
+	measure 'Texte limites Q06' =
+			"Lecture : niveau J1 = danger publié la veille par Météo-France (Météo des forêts, échelle 1 Faible à 4 Très élevé), croisé jour par jour avec les feux BDIFF. "
+			    & "Seule la saison 2025 a une couverture BDIFF confirmée (" & [Jours confirmés] & " jours, " & [Feux (jours confirmés)] & " feux) : "
+			    & "c'est une illustration de la méthode, pas une preuve du bon seuil. À consolider avec l'historique Copernicus et BDIFF sur plusieurs saisons."
+		lineageTag: 495c1eda-2080-4efa-894b-11025221de76
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d568548b-263c-46a8-84f4-3a8a69da7979
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: a7a0843a-f76d-4e9c-9afb-abedd62d35d6
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Niveau J1'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f514b8d-001b-44eb-9e62-668490b63158
+		summarizeBy: none
+		sourceColumn: Niveau J1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Couverture BDIFF confirmée'
+		dataType: boolean
+		lineageTag: 95d6549a-43f4-48ee-95f2-7939afd5fdf3
+		summarizeBy: none
+		sourceColumn: Couverture BDIFF confirmée
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre de feux'
+		dataType: int64
+		formatString: 0
+		lineageTag: 797a868f-8642-4b6b-beb4-503184f15192
+		summarizeBy: sum
+		sourceColumn: Nombre de feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Surface (ha)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e9096427-652b-47e2-8b27-62ec164892bc
+		summarizeBy: sum
+		sourceColumn: Surface (ha)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Jour avec feu'
+		dataType: boolean
+		lineageTag: 6d9c3907-95bf-4b1c-9bc0-9f6e23555a33
+		summarizeBy: none
+		sourceColumn: Jour avec feu
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Niveau J1 (libellé)'
+		dataType: string
+		lineageTag: cb9765a1-cd45-437d-9e1c-a44ff28343c1
+		summarizeBy: none
+		sourceColumn: Niveau J1 (libellé)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Risque_jour = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDepot & "\resultats\gold_risque_jour_loiret.csv"), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"date", type date}, {"annee", Int64.Type}, {"niveau_j1", Int64.Type}, {"couverture_bdiff_confirmee", type logical}, {"nb_feux", Int64.Type}, {"surface_ha", type number}, {"jour_avec_feu", type logical}}, "fr-FR"),
+				    Libelle = Table.AddColumn(Types, "Niveau J1 (libellé)", each if [niveau_j1] = 1 then "1 - Faible" else if [niveau_j1] = 2 then "2 - Modéré" else if [niveau_j1] = 3 then "3 - Élevé" else if [niveau_j1] = 4 then "4 - Très élevé" else null, type text),
+				    Renommees = Table.RenameColumns(Libelle, {{"date", "Date"}, {"annee", "Année"}, {"niveau_j1", "Niveau J1"}, {"couverture_bdiff_confirmee", "Couverture BDIFF confirmée"}, {"nb_feux", "Nombre de feux"}, {"surface_ha", "Surface (ha)"}, {"jour_avec_feu", "Jour avec feu"}})
+				in
+				    Renommees
+
+	annotation PBI_ResultType = Table
+

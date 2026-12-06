@@ -44,6 +44,32 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1086.3830500146937,
+            "y": 0
+          },
+          "nodeIndex": "Risque_jour",
+          "nodeLineageTag": "5ddca67d-1f5a-4c2b-9d5a-71c0020fdd7d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1479.5176589012945,
+            "y": 98
+          },
+          "nodeIndex": "Seuil",
+          "nodeLineageTag": "3359e3b0-59c2-4981-8da8-cae0998e02f7",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Toutes les tables",
