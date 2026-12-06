@@ -1,1 +1,66 @@
-{"$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json","name":"75cde846d748520e2a09","position":{"x":1337.4545454545455,"y":658.909090909091,"z":14000,"height":43.826086956521735,"width":559.30434782608688,"tabOrder":14000},"visual":{"visualType":"textbox","objects":{"general":[{"properties":{"paragraphs":[{"textRuns":[{"value":"Involontaire avec 490 feux","textStyle":{"fontWeight":"bold","fontSize":"12pt"}}],"horizontalTextAlignment":"center"}]}}]},"drillFilterOtherVisuals":true}}
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "75cde846d748520e2a09",
+  "position": {
+    "x": 1337.4545454545455,
+    "y": 639.909090909091,
+    "z": 14000,
+    "height": 62.826086956521735,
+    "width": 559.30434782608688,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feux"
+                    }
+                  },
+                  "Property": "Texte cause"
+                }
+              },
+              "queryRef": "Feux.Texte cause",
+              "nativeQueryRef": "Texte cause"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

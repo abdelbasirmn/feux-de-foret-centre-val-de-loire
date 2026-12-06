@@ -1,0 +1,446 @@
+table Feux
+	lineageTag: 04762108-c961-4c51-ba87-ad082ee80692
+
+	measure 'Nombre de feux' = COUNTROWS(Feux)
+		formatString: #,0
+		lineageTag: 71207106-9467-4f6e-b0b1-fe4e2d1c96e4
+
+	measure 'Surface brûlée (ha)' = SUM(Feux[Surface (ha)])
+		formatString: #,0.0
+		lineageTag: 5f8f05d4-1b03-4a82-9d11-e73f9c819ec8
+
+	measure 'Surface moyenne par feu (ha)' = DIVIDE([Surface brûlée (ha)], [Nombre de feux])
+		formatString: #,0.0
+		lineageTag: da64bdde-c8a5-451e-a284-77ed49821ede
+
+	measure 'Part causes humaines' =
+			DIVIDE(
+			    CALCULATE(
+			        [Nombre de feux],
+			        Feux[Nature] IN {
+			            "Malveillance",
+			            "Involontaire (particulier)",
+			            "Involontaire (travaux)"
+			        }
+			    ),
+			    [Nombre de feux]
+			)
+		formatString: 0.0 %
+		lineageTag: 45b99c30-56f3-43ba-bde6-2ed5838456cd
+
+	measure 'Surface moy. (ha)' =
+			VAR Annee = SELECTEDVALUE(Calendrier[Année])
+			RETURN IF(NOT ISBLANK(Annee),
+			    AVERAGEX(
+			        FILTER(ALL(Calendrier[Année]), Calendrier[Année] >= Annee - 10 && Calendrier[Année] < Annee),
+			        VAR AnneeReference = Calendrier[Année]
+			        RETURN CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = AnneeReference)
+			    )
+			)
+		formatString: #,0.0
+		lineageTag: 4c9ea7e6-9bdf-4fdb-9c6b-33512b791a19
+
+	measure 'Surface N-1 (ha)' =
+			CALCULATE(
+			    [Surface brûlée (ha)],
+			    SAMEPERIODLASTYEAR(Calendrier[Date])
+			)
+		formatString: #,0.0
+		lineageTag: 322ecf31-ddfe-4f3e-8205-c48d0d6d96cd
+
+	measure 'Écart vs moyenne' =
+			IF(
+			    ISBLANK([Surface brûlée (ha)]) || ISBLANK([Surface moy. (ha)]),
+			    BLANK(),
+			    DIVIDE([Surface brûlée (ha)] - [Surface moy. (ha)], [Surface moy. (ha)])
+			)
+		formatString: 0.0 %
+		lineageTag: 82a09d9d-8269-4155-9983-eeceb12dbb76
+
+	measure 'Nombre de feux ≥ 1 ha' =
+			CALCULATE(
+			    [Nombre de feux],
+			    Feux[Surface (ha)] >= 1
+			)
+		formatString: #,0
+		lineageTag: 4a87ecb5-76f7-42c4-aa94-3931f26e0f6a
+
+	measure 'Couleur écart' =
+			IF(
+			    [Écart vs moyenne] > 0.1,
+			    "#E8590C",
+			    "#9AA0A6"
+			)
+		lineageTag: 05caa4a4-5419-4402-8f14-b8270ae77cd8
+
+	measure Titre = "Top 5 des communes · " & [Contexte du filtre] & " · " & FORMAT([Surface brûlée (ha)] + 0, "#,0.0") & " ha"
+		lineageTag: c0eccbb8-ed92-4721-b3b3-d00b708d8d4a
+
+	measure 'Surface brûlée' = IF(ISBLANK([Surface brûlée (ha)]), "Aucun feu enregistré", FORMAT([Surface brûlée (ha)], "#,0.0") & " ha")
+		lineageTag: 071fda09-6851-4c01-824f-cf7bffa5aa03
+
+	measure 'Texte période' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Calendrier[Année]), "@n", [Nombre de feux]), [@n] > 0)
+			VAR a1 = MINX(t, Calendrier[Année])
+			VAR a2 = MAXX(t, Calendrier[Année])
+			VAR nbAns = COUNTROWS(t)
+			VAR n = [Nombre de feux]
+			VAR top1 = TOPN(1, t, [@n], DESC, Calendrier[Année], DESC)
+			VAR nPic = MAXX(top1, [@n])
+			RETURN
+			    IF(
+			        ISBLANK(a1),
+			        "Aucun feu enregistré pour cette sélection.",
+			        IF(
+			            a1 = a2,
+			            FORMAT(n, "#,0") & IF(n > 1, " feux", " feu") & " en " & a1 & ".",
+			            FORMAT(n, "#,0") & " feux de " & a1 & " à " & a2 & " (" & nbAns & " années avec des feux enregistrés), soit "
+			                & FORMAT(DIVIDE(n, nbAns), "#,0.0") & " feux par an en moyenne. Année la plus chargée : "
+			                & MAXX(top1, Calendrier[Année]) & " (" & nPic & IF(nPic > 1, " feux", " feu") & ")."
+			        )
+			    )
+		lineageTag: 426986ec-0d3b-483a-af9a-54239fe5300b
+
+	measure 'Texte cause' =
+			VAR n = [Nombre de feux]
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Feux[Nature]), "@n", [Nombre de feux]), Feux[Nature] <> "Inconnue" && [@n] > 0)
+			VAR top1 = TOPN(1, t, [@n], DESC, Feux[Nature], ASC)
+			VAR nTop = MAXX(top1, [@n])
+			VAR pInc = DIVIDE(CALCULATE([Nombre de feux], Feux[Nature] = "Inconnue"), n) + 0
+			RETURN
+			    IF(
+			        ISBLANK(n),
+			        "Aucun feu enregistré pour cette sélection.",
+			        IF(
+			            ISEMPTY(t),
+			            "Aucune cause connue : " & FORMAT(pInc, "0.0 %") & " des feux de la sélection sont de cause inconnue.",
+			            "Cause connue la plus fréquente : " & MAXX(top1, Feux[Nature]) & " (" & nTop & IF(nTop > 1, " feux", " feu")
+			                & "). Cause inconnue pour " & FORMAT(pInc, "0.0 %") & " des feux."
+			        )
+			    )
+		lineageTag: 2a2de1b8-aab3-471b-9054-c4a16686fd94
+
+	measure 'Texte département' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Departements[Nom du département]), "@n", [Nombre de feux], "@s", [Surface brûlée (ha)]), [@n] > 0)
+			VAR top1 = TOPN(1, t, [@n], DESC, Departements[Nom du département], ASC)
+			VAR dep = MAXX(top1, Departements[Nom du département])
+			VAR n = MAXX(top1, [@n])
+			VAR pHum = CALCULATE([Part causes humaines], Departements[Nom du département] = dep) + 0
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucun feu enregistré pour cette sélection.",
+			        dep & " : " & FORMAT(n, "#,0") & IF(n > 1, " feux, ", " feu, ") & FORMAT(MAXX(top1, [@s]), "#,0.0")
+			            & " ha brûlés ; " & FORMAT(pHum, "0.0 %") & " des feux ont une cause humaine connue."
+			    )
+		lineageTag: 94b7aa2e-0da0-4591-b3e9-c0343f1214f3
+
+	measure 'Texte mois' =
+			VAR n = [Nombre de feux]
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Calendrier[Mois]), "@n", [Nombre de feux]), [@n] > 0)
+			VAR top1 = TOPN(1, t, [@n], DESC, Calendrier[Mois], ASC)
+			VAR nTop = MAXX(top1, [@n])
+			VAR pEte = DIVIDE(CALCULATE([Nombre de feux], Calendrier[Numéro mois] IN {6, 7, 8}), n) + 0
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucun feu enregistré pour cette sélection.",
+			        "Le mois de " & MAXX(top1, Calendrier[Mois]) & " concentre le plus de départs de feu (" & nTop & IF(nTop > 1, " feux, ", " feu, ")
+			            & FORMAT(DIVIDE(nTop, n), "0.0 %") & "). Juin, juillet et août réunissent " & FORMAT(pEte, "0.0 %") & " des feux."
+			    )
+		lineageTag: 9be820ad-bf77-406b-a6d5-f2316b305727
+
+	measure 'Texte mois surface' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Calendrier[Mois]), "@s", [Surface brûlée (ha)]), [@s] > 0)
+			VAR top1 = TOPN(1, t, [@s], DESC, Calendrier[Mois], ASC)
+			VAR an = IF(HASONEVALUE(Calendrier[Année]), " en " & VALUES(Calendrier[Année]), " sur toute la période")
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucune surface brûlée pour cette sélection.",
+			        "Le mois de " & MAXX(top1, Calendrier[Mois]) & " a la plus grande surface brûlée" & an & " : "
+			            & FORMAT(MAXX(top1, [@s]), "#,0.0") & " ha."
+			    )
+		lineageTag: 51b241dd-ec6f-44d9-a406-6e8aa849af23
+
+	measure 'Texte commune' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Feux[Nom de la commune]), "@s", [Surface brûlée (ha)], "@n", [Nombre de feux]), [@s] > 0)
+			VAR top1 = TOPN(1, t, [@s], DESC, Feux[Nom de la commune], ASC)
+			VAR nTop = MAXX(top1, [@n])
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucune commune touchée pour cette sélection.",
+			        MAXX(top1, Feux[Nom de la commune]) & " est la commune la plus touchée : " & FORMAT(MAXX(top1, [@s]), "#,0.0")
+			            & " ha brûlés en " & nTop & IF(nTop > 1, " feux.", " feu.")
+			    )
+		lineageTag: 8051d6a4-3c30-4a26-976e-2bef97388e3a
+
+	measure 'Texte top 5 communes' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Feux[Nom de la commune]), "@s", [Surface brûlée (ha)]), [@s] > 0)
+			VAR top5 = TOPN(5, t, [@s], DESC, Feux[Nom de la commune], ASC)
+			RETURN
+			    IF(
+			        ISEMPTY(t),
+			        "Aucune commune touchée pour cette sélection.",
+			        "Les 5 communes les plus touchées (surface brûlée) : "
+			            & CONCATENATEX(top5, Feux[Nom de la commune] & " (" & FORMAT([@s], "#,0.0") & " ha)", ", ", [@s], DESC) & "."
+			    )
+		lineageTag: 61adb8ad-f869-41d0-a995-8cf47ef6ffdc
+
+	measure 'Texte plus grand feu' =
+			VAR top1 = TOPN(1, Feux, Feux[Surface (ha)], DESC, Feux[Date de première alerte], ASC, Feux[Numéro], ASC)
+			RETURN
+			    IF(
+			        ISEMPTY(top1),
+			        "Aucun feu enregistré pour cette sélection.",
+			        "Plus grand feu (" & [Département affiché] & ") : " & MAXX(top1, Feux[Nom de la commune]) & ", le "
+			            & FORMAT(MAXX(top1, Feux[Date de première alerte]), "d mmmm yyyy") & ", " & FORMAT(MAXX(top1, Feux[Surface (ha)]), "#,0.0") & " ha."
+			    )
+		lineageTag: 4c5a9613-8c1d-4fe4-93b9-167fdd1eea76
+
+	measure 'Année analysée' = IF(HASONEVALUE(Calendrier[Année]), VALUES(Calendrier[Année]), CALCULATE(MAX(Feux[Année])))
+		formatString: 0
+		lineageTag: a482e49b-faf0-484a-9152-b4605b233fd5
+
+	measure 'Texte comparaison annuelle' =
+			VAR an = [Année analysée]
+			VAR dep = [Département affiché]
+			VAR s = CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = an)
+			VAR sPrec = CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = an - 1)
+			VAR moy = CALCULATE([Surface moy. (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = an)
+			VAR a0 = CALCULATE(MIN(Feux[Année]), REMOVEFILTERS(Calendrier), Calendrier[Année] < an, Calendrier[Année] >= an - 10)
+			VAR ecart = DIVIDE(s - moy, moy)
+			RETURN
+			    IF(
+			        ISBLANK(an),
+			        "Aucun feu enregistré pour cette sélection.",
+			        IF(
+			            ISBLANK(s),
+			            "En " & an & " (" & dep & ") : aucun feu enregistré dans l'export BDIFF.",
+			            "En " & an & " (" & dep & "), " & FORMAT(s, "#,0.0") & " ha ont brûlé"
+			                & IF(ISBLANK(sPrec), " ; aucun feu enregistré dans l'export pour " & (an - 1), ", contre " & FORMAT(sPrec, "#,0.0") & " ha en " & (an - 1))
+			                & IF(ISBLANK(moy), ".", ". Moyenne des années " & a0 & " à " & (an - 1) & " ayant des feux enregistrés : " & FORMAT(moy, "#,0.0")
+			                    & " ha, soit un écart de " & FORMAT(ecart, "+0.0 %;-0.0 %") & ".")
+			        )
+			    )
+		lineageTag: ea8eb3b5-24e3-45d8-a028-d0ca049dfbcd
+
+	measure 'Texte causes' =
+			IF(
+			    ISBLANK([Nombre de feux]),
+			    "Aucun feu enregistré pour cette sélection.",
+			    "Les causes humaines connues (malveillance, imprudence de particuliers, travaux) représentent " & FORMAT([Part causes humaines] + 0, "0.0 %")
+			        & " des feux ; " & FORMAT([Part causes inconnues] + 0, "0.0 %") & " sont de cause inconnue, ce qui limite l'analyse des facteurs de départ."
+			)
+		lineageTag: ea822376-e353-4173-aba5-84c8c36d04e3
+
+	measure 'Texte analyse comparative' = IF(ISBLANK([Nombre de feux]), "Aucun feu enregistré pour cette sélection.", [Texte causes] & " " & [Texte comparaison annuelle])
+		lineageTag: 17d3f496-a198-453a-89e6-4615d00423a5
+
+	measure 'Texte synthèse' =
+			VAR an = [Année analysée]
+			VAR dep = [Département affiché]
+			VAR s = CALCULATE([Surface brûlée (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = an)
+			VAR moy = CALCULATE([Surface moy. (ha)], REMOVEFILTERS(Calendrier), Calendrier[Année] = an)
+			VAR ecart = DIVIDE(s - moy, moy)
+			RETURN
+			    IF(
+			        ISBLANK(an) || ISBLANK(s),
+			        "Aucun feu enregistré pour cette sélection.",
+			        IF(
+			            ISBLANK(moy),
+			            "Pas de moyenne historique disponible pour " & an & " (aucune année antérieure avec des feux enregistrés).",
+			            "En " & an & ", la surface brûlée (" & dep & ") est " & IF(ecart >= 0, "supérieure", "inférieure") & " de "
+			                & FORMAT(ABS(ecart), "0.0 %") & " à sa moyenne des années précédentes."
+			        )
+			    )
+		lineageTag: 967d78ac-3692-4619-98ce-bcd9043a11ce
+
+	measure 'Texte période de comparaison' =
+			VAR an = [Année analysée]
+			VAR a0 = CALCULATE(MIN(Feux[Année]), REMOVEFILTERS(Calendrier), Calendrier[Année] < an, Calendrier[Année] >= an - 10)
+			RETURN
+			    IF(
+			        ISBLANK(a0),
+			        "Pas d'année antérieure avec des feux enregistrés pour la comparaison.",
+			        "Comparaison avec la moyenne annuelle des années " & a0 & " à " & (an - 1) & " ayant des feux enregistrés."
+			    )
+		lineageTag: 302c5135-836f-47d0-b660-cd4a18996d66
+
+	measure 'Contexte du filtre' =
+			VAR a1 = MIN(Calendrier[Année])
+			VAR a2 = MAX(Calendrier[Année])
+			VAR per = IF(a1 = a2, FORMAT(a1, "0"), FORMAT(a1, "0") & "–" & FORMAT(a2, "0"))
+			RETURN
+			    [Département affiché] & ", " & per & IF(ISBLANK([Nombre de feux]), " · aucun feu enregistré pour cette sélection", "")
+		lineageTag: 9e22c6b8-ccda-4ab9-a218-b7e1cb7552fb
+
+	measure 'Titre surface par année' = "Surface brûlée par année (ha) · " & [Contexte du filtre] & " · total " & FORMAT([Surface brûlée (ha)] + 0, "#,0.0") & " ha"
+		lineageTag: ff4fe4ca-6027-4729-9ff2-c344864e1f92
+
+	measure 'Titre feux par année' = "Nombre de feux par année · " & [Contexte du filtre] & " · total " & ([Nombre de feux] + 0) & " feux"
+		lineageTag: a9839e51-23f3-4725-ab38-bd75da115454
+
+	measure 'Titre surface par zone' = "Surface brûlée par zone (ha) · " & [Contexte du filtre]
+		lineageTag: 3f9e804b-7cf0-4c68-889b-f4e2a02e7a85
+
+	measure 'Titre feux par mois' = "Nombre de feux par mois · " & [Contexte du filtre]
+		lineageTag: 841a6618-7b64-430b-9f1b-73bad6fed7c3
+
+	measure 'Titre feux par cause' = "Nombre de feux par cause · " & [Contexte du filtre]
+		lineageTag: 6fa2aa0d-3e65-4041-b4ad-cab018c5c76f
+
+	measure 'Titre surface par département' = "Surface brûlée par département (ha) · " & [Contexte du filtre]
+		lineageTag: ebe91c49-d574-4b4f-a3dc-d52893c049c3
+
+	measure 'Titre feux par département' = "Nombre de feux par département · " & [Contexte du filtre]
+		lineageTag: f39dcf74-3c99-4585-9877-ef9e3bc25135
+
+	measure 'Titre surface par commune' = "Surface brûlée par commune (ha) · " & [Contexte du filtre]
+		lineageTag: 500ba370-0c23-43bb-ab5d-046c8944a6c8
+
+	measure 'Titre surface par année et mois' = "Surface brûlée par année et par mois (ha) · " & [Contexte du filtre]
+		lineageTag: 8b78d95a-35a1-4106-9974-2013f21c4479
+
+	measure 'Titre comparaison annuelle' = "Surface brûlée par année, année précédente et moyenne des années antérieures (ha) · " & [Contexte du filtre]
+		lineageTag: a7727c6d-5cb9-4c78-b23b-9c34ef3392ad
+
+	measure 'Titre écart départements' = "Surface brûlée par département et écart à la moyenne · " & [Contexte du filtre]
+		lineageTag: 0609936e-82d2-4496-a67e-94921cfa7966
+
+	measure 'Titre liste des feux' = "Liste des feux · " & [Contexte du filtre] & " · " & ([Nombre de feux] + 0) & " feux"
+		lineageTag: ec1499e4-21a5-442a-a47f-2ff3b29f0393
+
+	measure 'Département affiché' = IF(ISFILTERED(Departements[Nom du département]), SELECTEDVALUE(Departements[Nom du département], "plusieurs départements"), "Loiret")
+		lineageTag: 1b316fc8-1754-4bae-b114-4025c2779d3b
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 78bd55bd-8d7b-4132-af1b-f8bd49a50dd9
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Numéro
+		dataType: string
+		lineageTag: dd3c967c-874f-4343-94d9-389d9030943f
+		summarizeBy: none
+		sourceColumn: Numéro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Département
+		dataType: string
+		lineageTag: 400d3cc0-8736-4810-9eab-6f50607fac2b
+		summarizeBy: none
+		sourceColumn: Département
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code INSEE'
+		dataType: string
+		lineageTag: 617facf4-5739-4ceb-a0f0-2f3bdd4db4e3
+		summarizeBy: none
+		sourceColumn: Code INSEE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom de la commune'
+		dataType: string
+		lineageTag: 3dec1d10-80ea-4e34-88ae-02ffd46d02a0
+		summarizeBy: none
+		sourceColumn: Nom de la commune
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de première alerte'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d65a8703-babf-4916-88ec-1952acc87346
+		summarizeBy: none
+		sourceColumn: Date de première alerte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1d959094-af16-47ec-997d-adb21ddb5717
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Numéro mois'
+		dataType: int64
+		formatString: 0
+		lineageTag: f55e6af9-a5e5-49d9-aebe-50a8253605b1
+		summarizeBy: none
+		sourceColumn: Numéro mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Surface (ha)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e8e89c8b-c6fc-4e26-9271-48f546c6dc68
+		summarizeBy: sum
+		sourceColumn: Surface (ha)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Surface forêt (ha)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2e7126df-abe6-431a-90fe-34d12e066851
+		summarizeBy: sum
+		sourceColumn: Surface forêt (ha)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Précision des surfaces'
+		dataType: string
+		lineageTag: 93c0ecb3-99a1-46f0-94ef-13cf0540e66d
+		summarizeBy: none
+		sourceColumn: Précision des surfaces
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nature
+		dataType: string
+		lineageTag: 44b190f7-3d58-4605-9e1b-111f31f519aa
+		summarizeBy: none
+		sourceColumn: Nature
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Niveau J1 du jour'
+		dataType: int64
+		formatString: 0
+		lineageTag: a0954f86-0154-4481-b58c-2fba614be4d3
+		summarizeBy: none
+		sourceColumn: Niveau J1 du jour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Feux = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDepot & "\resultats\gold_feux_loiret.csv"), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"annee", Int64.Type}, {"numero", type text}, {"code_insee", type text}, {"commune", type text}, {"date_heure_alerte", type datetime}, {"date_alerte", type date}, {"mois", Int64.Type}, {"surface_ha", type number}, {"surface_foret_ha", type number}, {"precision_surfaces", type text}, {"nature", type text}, {"niveau_j1_du_jour", Int64.Type}}, "fr-FR"),
+				    Departement = Table.AddColumn(Types, "Département", each "45", type text),
+				    NatureInconnue = Table.ReplaceValue(Departement, "", "Inconnue", Replacer.ReplaceValue, {"nature"}),
+				    Renommees = Table.RenameColumns(NatureInconnue, {{"annee", "Année"}, {"numero", "Numéro"}, {"code_insee", "Code INSEE"}, {"commune", "Nom de la commune"}, {"date_heure_alerte", "Date de première alerte"}, {"date_alerte", "Date"}, {"mois", "Numéro mois"}, {"surface_ha", "Surface (ha)"}, {"surface_foret_ha", "Surface forêt (ha)"}, {"precision_surfaces", "Précision des surfaces"}, {"nature", "Nature"}, {"niveau_j1_du_jour", "Niveau J1 du jour"}}),
+				    Colonnes = Table.SelectColumns(Renommees, {"Année", "Numéro", "Département", "Code INSEE", "Nom de la commune", "Date de première alerte", "Date", "Numéro mois", "Surface (ha)", "Surface forêt (ha)", "Précision des surfaces", "Nature", "Niveau J1 du jour"})
+				in
+				    Colonnes
+
+	annotation PBI_ResultType = Table
+

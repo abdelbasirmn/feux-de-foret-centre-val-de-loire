@@ -1,1 +1,66 @@
-{"$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json","name":"17ec830884a100ed539d","position":{"x":0,"y":1027.6363636363637,"z":13000,"height":43.63636363636364,"width":682.909090909091,"tabOrder":13000},"visual":{"visualType":"textbox","objects":{"general":[{"properties":{"paragraphs":[{"textRuns":[{"value":"VAR avec 481 feux","textStyle":{"fontWeight":"bold","fontSize":"12pt"}}],"horizontalTextAlignment":"center"}]}}]},"drillFilterOtherVisuals":true}}
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "17ec830884a100ed539d",
+  "position": {
+    "x": 0,
+    "y": 967.63636363636374,
+    "z": 13000,
+    "height": 121.63636363636364,
+    "width": 682.909090909091,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feux"
+                    }
+                  },
+                  "Property": "Texte département"
+                }
+              },
+              "queryRef": "Feux.Texte département",
+              "nativeQueryRef": "Texte département"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
