@@ -70,6 +70,32 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1713.5176589012945,
+            "y": 0
+          },
+          "nodeIndex": "IFM_jour",
+          "nodeLineageTag": "c6a803bc-ebea-4952-8089-4eca63d5d84c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2106.6522677878952,
+            "y": 98
+          },
+          "nodeIndex": "Seuil_IFM",
+          "nodeLineageTag": "3cd7cf50-9a9c-4b03-9574-cf169342c02a",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Toutes les tables",

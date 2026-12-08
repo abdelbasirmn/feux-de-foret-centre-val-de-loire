@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "46416b00edd64903ac8f",
+  "position": {
+    "x": 1090,
+    "y": 330,
+    "z": 7500,
+    "height": 330,
+    "width": 810,
+    "tabOrder": 7500
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IFM_jour"
+                    }
+                  },
+                  "Property": "Classe IFM"
+                }
+              },
+              "queryRef": "IFM_jour.Classe IFM",
+              "nativeQueryRef": "Classe IFM",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IFM_jour"
+                    }
+                  },
+                  "Property": "% jours avec feu (IFM)"
+                }
+              },
+              "queryRef": "IFM_jour.% jours avec feu (IFM)",
+              "nativeQueryRef": "% jours avec feu (IFM)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IFM_jour"
+                    }
+                  },
+                  "Property": "Titre graphique Q06 IFM"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

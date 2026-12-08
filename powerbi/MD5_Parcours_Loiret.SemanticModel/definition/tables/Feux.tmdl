@@ -428,17 +428,44 @@ table Feux
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'IFM du jour'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: bd1ed6b0-b08c-4e2a-9ea0-557e11317070
+		summarizeBy: none
+		sourceColumn: IFM du jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code classe IFM du jour'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cb9970f-be13-42a2-93d5-e14d5fd6862a
+		summarizeBy: none
+		sourceColumn: Code classe IFM du jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classe IFM du jour'
+		dataType: string
+		lineageTag: a7b813a4-9bf6-4cbc-9ec9-01d10dac9ec8
+		summarizeBy: none
+		sourceColumn: Classe IFM du jour
+		sortByColumn: 'Code classe IFM du jour'
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Feux = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(File.Contents(DossierDepot & "\resultats\gold_feux_loiret.csv"), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Types = Table.TransformColumnTypes(Entetes, {{"annee", Int64.Type}, {"numero", type text}, {"code_insee", type text}, {"commune", type text}, {"date_heure_alerte", type datetime}, {"date_alerte", type date}, {"mois", Int64.Type}, {"surface_ha", type number}, {"surface_foret_ha", type number}, {"precision_surfaces", type text}, {"nature", type text}, {"niveau_j1_du_jour", Int64.Type}}, "fr-FR"),
+				    Types = Table.TransformColumnTypes(Entetes, {{"annee", Int64.Type}, {"numero", type text}, {"code_insee", type text}, {"commune", type text}, {"date_heure_alerte", type datetime}, {"date_alerte", type date}, {"mois", Int64.Type}, {"surface_ha", type number}, {"surface_foret_ha", type number}, {"precision_surfaces", type text}, {"nature", type text}, {"niveau_j1_du_jour", Int64.Type}, {"ifm_moyen_du_jour", type number}, {"classe_ifm_code_du_jour", Int64.Type}, {"classe_ifm_du_jour", type text}}, "fr-FR"),
 				    Departement = Table.AddColumn(Types, "Département", each "45", type text),
 				    NatureInconnue = Table.ReplaceValue(Departement, "", "Inconnue", Replacer.ReplaceValue, {"nature"}),
-				    Renommees = Table.RenameColumns(NatureInconnue, {{"annee", "Année"}, {"numero", "Numéro"}, {"code_insee", "Code INSEE"}, {"commune", "Nom de la commune"}, {"date_heure_alerte", "Date de première alerte"}, {"date_alerte", "Date"}, {"mois", "Numéro mois"}, {"surface_ha", "Surface (ha)"}, {"surface_foret_ha", "Surface forêt (ha)"}, {"precision_surfaces", "Précision des surfaces"}, {"nature", "Nature"}, {"niveau_j1_du_jour", "Niveau J1 du jour"}}),
-				    Colonnes = Table.SelectColumns(Renommees, {"Année", "Numéro", "Département", "Code INSEE", "Nom de la commune", "Date de première alerte", "Date", "Numéro mois", "Surface (ha)", "Surface forêt (ha)", "Précision des surfaces", "Nature", "Niveau J1 du jour"})
+				    Renommees = Table.RenameColumns(NatureInconnue, {{"annee", "Année"}, {"numero", "Numéro"}, {"code_insee", "Code INSEE"}, {"commune", "Nom de la commune"}, {"date_heure_alerte", "Date de première alerte"}, {"date_alerte", "Date"}, {"mois", "Numéro mois"}, {"surface_ha", "Surface (ha)"}, {"surface_foret_ha", "Surface forêt (ha)"}, {"precision_surfaces", "Précision des surfaces"}, {"nature", "Nature"}, {"niveau_j1_du_jour", "Niveau J1 du jour"}, {"ifm_moyen_du_jour", "IFM du jour"}, {"classe_ifm_code_du_jour", "Code classe IFM du jour"}, {"classe_ifm_du_jour", "Classe IFM du jour"}}),
+				    Colonnes = Table.SelectColumns(Renommees, {"Année", "Numéro", "Département", "Code INSEE", "Nom de la commune", "Date de première alerte", "Date", "Numéro mois", "Surface (ha)", "Surface forêt (ha)", "Précision des surfaces", "Nature", "Niveau J1 du jour", "IFM du jour", "Code classe IFM du jour", "Classe IFM du jour"})
 				in
 				    Colonnes
 

@@ -1,0 +1,192 @@
+table IFM_jour
+	lineageTag: c6a803bc-ebea-4952-8089-4eca63d5d84c
+
+	measure 'Jours (années couvertes)' = CALCULATE(COUNTROWS(IFM_jour), IFM_jour[Couverture BDIFF confirmée] = TRUE()) + 0
+		formatString: #,0
+		lineageTag: f01bf546-dd14-4ca9-aa81-fe57d307c8ca
+
+	measure 'Années couvertes' = CALCULATE(DISTINCTCOUNT(IFM_jour[Année]), IFM_jour[Couverture BDIFF confirmée] = TRUE()) + 0
+		formatString: 0
+		lineageTag: b5633237-ee36-4b34-97a9-f8c53308ed96
+
+	measure 'Feux (années couvertes)' = CALCULATE(SUM(IFM_jour[Nombre de feux]), IFM_jour[Couverture BDIFF confirmée] = TRUE()) + 0
+		formatString: 0
+		lineageTag: b696523e-7753-43fc-a42e-9095edf2cfd5
+
+	measure 'Jours avec feu (IFM)' = CALCULATE([Jours (années couvertes)], IFM_jour[Jour avec feu] = TRUE()) + 0
+		formatString: #,0
+		lineageTag: 28630e53-c315-4373-af6a-4780bc6f08b9
+
+	measure '% jours avec feu (IFM)' = DIVIDE([Jours avec feu (IFM)], [Jours (années couvertes)])
+		formatString: 0.0 %
+		lineageTag: 338f608c-5a1a-4e98-af01-ea2e18bf83ff
+
+	measure 'Part des feux (IFM)' = DIVIDE([Feux (années couvertes)], CALCULATE([Feux (années couvertes)], REMOVEFILTERS(IFM_jour[Classe IFM], IFM_jour[Code classe IFM])))
+		formatString: 0.0 %
+		lineageTag: 3021a8bb-be56-4bd6-aace-8dd33d5adc43
+
+	measure 'Valeur seuil IFM' = SELECTEDVALUE(Seuil_IFM[Seuil IFM], 21.3)
+		formatString: 0.0
+		lineageTag: b8c8b4f4-7a19-4706-abb3-c9b6a99af611
+
+	measure 'Jours renforcés IFM' =
+			VAR s = [Valeur seuil IFM]
+			RETURN CALCULATE([Jours (années couvertes)], IFM_jour[IFM moyen] >= s) + 0
+		formatString: #,0
+		lineageTag: 65ef7d98-9cb3-43d8-8a42-f3cde85e0aef
+
+	measure 'Jours renforcés par an (IFM)' = DIVIDE([Jours renforcés IFM], [Années couvertes])
+		formatString: 0.0
+		lineageTag: 2fd125ee-3903-4b22-870e-2fb54dcd91b8
+
+	measure 'Feux couverts (IFM)' =
+			VAR s = [Valeur seuil IFM]
+			RETURN CALCULATE([Feux (années couvertes)], IFM_jour[IFM moyen] >= s) + 0
+		formatString: 0
+		lineageTag: d97ff915-25a0-4ad0-b2ef-df3700b3bd51
+
+	measure 'Part des feux couverts (IFM)' = DIVIDE([Feux couverts (IFM)], [Feux (années couvertes)])
+		formatString: 0.0 %
+		lineageTag: 7878fab2-9b07-4716-80e6-c50baba20bb0
+
+	measure 'Part des jours renforcés sans feu (IFM)' =
+			VAR s = [Valeur seuil IFM]
+			RETURN DIVIDE(CALCULATE([Jours (années couvertes)], IFM_jour[IFM moyen] >= s, IFM_jour[Jour avec feu] = FALSE()), [Jours renforcés IFM])
+		formatString: 0.0 %
+		lineageTag: 27b806d0-d8c0-41d4-bf4b-9c71b97186b1
+
+	measure 'Texte Q06 IFM' =
+			VAR s = [Valeur seuil IFM]
+			VAR f = [Feux couverts (IFM)]
+			RETURN
+			    "Renfort dès un IFM de " & FORMAT(s, "0.0") & " : " & FORMAT([Jours renforcés par an (IFM)] + 0, "0.0") & " jours de renfort par an en moyenne, "
+			        & f & IF(f > 1, " feux couverts", " feu couvert") & " sur " & [Feux (années couvertes)] & " (" & FORMAT([Part des feux couverts (IFM)] + 0, "0.0 %") & "), "
+			        & FORMAT([Part des jours renforcés sans feu (IFM)] + 0, "0.0 %") & " des jours de renfort sans feu. Loiret, " & [Années couvertes] & " saisons entre 2006 et 2025."
+		lineageTag: 93574246-6231-456f-b4c2-6c169702bb29
+
+	measure 'Texte limites Q06 IFM' =
+			"Lecture : IFM = indice forêt météo Copernicus (Fire Weather Index), moyenne des 20 points de grille du Loiret, croisé jour par jour avec les feux BDIFF (date de première alerte). "
+			    & "Classes EFFIS : Faible < 11,2 ; Modéré 11,2-21,3 ; Élevé 21,3-38 ; Très élevé 38-50 ; Extrême ≥ 50. "
+			    & "Les années sans aucun feu dans l'export BDIFF (2007, 2008, 2012, 2013, 2024) sont exclues, jamais comptées à zéro. "
+			    & "L'IFM est un indice météo, pas le niveau officiel Météo des forêts (disponible seulement depuis 2024, voir Q06)."
+		lineageTag: 88657808-9c0b-4872-9870-f93d5f068363
+
+	measure 'Titre tableau Q06 IFM' = "Jours et feux par classe d'IFM Copernicus · Loiret, " & [Années couvertes] & " saisons (2006-2025)"
+		lineageTag: 3e213451-0bd7-44d0-bee2-1508f3f43d50
+
+	measure 'Titre graphique Q06 IFM' = "Part des jours avec au moins un feu, par classe d'IFM · Loiret, " & [Années couvertes] & " saisons"
+		lineageTag: bcdce4ed-f631-43e7-a2d9-9b19c1384073
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a20777e8-974f-4cf4-9c22-cac5c5ff8c2d
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: e929129d-1d4b-426c-9e06-2eded4fce009
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IFM moyen'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 32c73599-ad20-4987-9fcb-ad91446d8baa
+		summarizeBy: none
+		sourceColumn: IFM moyen
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IFM max'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 950e61bc-296f-404e-8530-874a1c37cb36
+		summarizeBy: none
+		sourceColumn: IFM max
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code classe IFM'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3db6b010-571e-4658-8f4a-3882a193c130
+		summarizeBy: none
+		sourceColumn: Code classe IFM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classe IFM'
+		dataType: string
+		lineageTag: 353e90ba-e2e5-4b1d-a63b-ec3f6c5717b3
+		summarizeBy: none
+		sourceColumn: Classe IFM
+		sortByColumn: 'Code classe IFM'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Couverture BDIFF confirmée'
+		dataType: boolean
+		lineageTag: 65ad10e4-3bd1-4081-98c9-99f2f8844897
+		summarizeBy: none
+		sourceColumn: Couverture BDIFF confirmée
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre de feux'
+		dataType: int64
+		formatString: 0
+		lineageTag: ddece2cf-387c-46a5-807b-0d3fe4205bf2
+		summarizeBy: sum
+		sourceColumn: Nombre de feux
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Surface (ha)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 52f805d2-519c-42eb-ad68-e875a1be643d
+		summarizeBy: sum
+		sourceColumn: Surface (ha)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Jour avec feu'
+		dataType: boolean
+		lineageTag: 8fac0cb6-dbbb-43a3-8c38-2b60de748d2d
+		summarizeBy: none
+		sourceColumn: Jour avec feu
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Niveau Météo des forêts J1'
+		dataType: int64
+		formatString: 0
+		lineageTag: 34b344cd-7b73-4b96-a326-1011d11ca905
+		summarizeBy: none
+		sourceColumn: Niveau Météo des forêts J1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition IFM_jour = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDepot & "\resultats\gold_ifm_jour_loiret.csv"), [Delimiter = ";", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"date", type date}, {"annee", Int64.Type}, {"ifm_moyen", type number}, {"ifm_max", type number}, {"classe_code", Int64.Type}, {"classe_ifm", type text}, {"couverture_bdiff_confirmee", type logical}, {"nb_feux", Int64.Type}, {"surface_ha", type number}, {"jour_avec_feu", type logical}, {"niveau_mdf_j1", Int64.Type}}, "fr-FR"),
+				    Renommees = Table.RenameColumns(Types, {{"date", "Date"}, {"annee", "Année"}, {"ifm_moyen", "IFM moyen"}, {"ifm_max", "IFM max"}, {"classe_code", "Code classe IFM"}, {"classe_ifm", "Classe IFM"}, {"couverture_bdiff_confirmee", "Couverture BDIFF confirmée"}, {"nb_feux", "Nombre de feux"}, {"surface_ha", "Surface (ha)"}, {"jour_avec_feu", "Jour avec feu"}, {"niveau_mdf_j1", "Niveau Météo des forêts J1"}}),
+				    Colonnes = Table.SelectColumns(Renommees, {"Date", "Année", "IFM moyen", "IFM max", "Code classe IFM", "Classe IFM", "Couverture BDIFF confirmée", "Nombre de feux", "Surface (ha)", "Jour avec feu", "Niveau Météo des forêts J1"})
+				in
+				    Colonnes
+
+	annotation PBI_ResultType = Table
+
