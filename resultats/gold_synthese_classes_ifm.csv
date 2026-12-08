@@ -1,0 +1,6 @@
+classe_code;classe_ifm;jours;jours_avec_feu;feux;surface_ha;taux_jours_avec_feu_pct;part_des_feux_pct
+1;Faible;4263;23,0;23,0;71,1;0,5;14,1
+2;Modéré;734;35,0;42,0;120,6;4,8;25,8
+3;Élevé;427;60,0;68,0;302,3;14,1;41,7
+4;Très élevé;49;17,0;22,0;321,1;34,7;13,5
+5;Extrême;4;2,0;8,0;414,2;50,0;4,9

@@ -9,7 +9,11 @@ et ecrit tout dans journal_relance.txt : date, SHA Git teste, versions,
 commandes, sorties completes et empreintes MD5 des CSV produits.
 
 Utilisation, depuis la racine du clone :
-    python scripts/relancer_pipeline.py --brutes "C:/chemin/vers/brutes"
+    python scripts/relancer_pipeline.py --brutes "C:/chemin/vers/brutes" --grib-depuis "C:/chemin/vers/un/depot/avec/les/GRIB"
+
+--grib-depuis (facultatif) : dossier d'un depot qui contient deja les GRIB Copernicus
+(ticket #14). Les fichiers listes dans docs/sources/manifeste_copernicus.csv y sont
+copies au meme chemin relatif. Sans cette option, les GRIB doivent deja etre presents.
 """
 
 import argparse
@@ -31,6 +35,27 @@ REFERENCE_BDIFF = (
     "lignes 2025 identiques a l'extraction BDIFF du 28/11/2026 et au total du site consulte "
     "le 29/11/2026 (9 feux, 167,912 ha)"
 )
+# Export BDIFF Loiret 2006-2025 (163 feux) utilise par pipeline_medaillon.py.
+FICHIERS_BRUTS_HISTORIQUE = ["bdiff/incendies_45_2006-2025.csv"]
+MANIFESTE_COPERNICUS = RACINE / "docs" / "sources" / "manifeste_copernicus.csv"
+
+
+def copier_grib(depot_source, noter):
+    """Copie les GRIB du manifeste depuis un autre depot (meme chemin relatif)."""
+    import csv
+    with open(MANIFESTE_COPERNICUS, encoding="utf-8") as f:
+        chemins = [ligne["chemin"] for ligne in csv.DictReader(f, delimiter=";")]
+    for relatif in chemins:
+        source = depot_source / relatif
+        if not source.exists():
+            sys.exit(f"GRIB manquant : {source}")
+        cible = RACINE / relatif
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        if source.resolve() != cible.resolve():
+            shutil.copy2(source, cible)
+    noter(f"{len(chemins)} fichiers GRIB du manifeste copies depuis {depot_source}")
+
+
 COMMANDES = [
     [sys.executable, "scripts/pipeline_loiret_2025.py", "--bdiff-debut", "2025-01-01",
      "--bdiff-fin", "2025-12-31", "--bdiff-reference", REFERENCE_BDIFF],
@@ -48,6 +73,8 @@ def main():
     parser = argparse.ArgumentParser(description="Relance la pipeline et ecrit un journal.")
     parser.add_argument("--brutes", type=Path, required=True,
                         help="Dossier des donnees brutes (contient bdiff/ et météo-des-forêts/).")
+    parser.add_argument("--grib-depuis", type=Path,
+                        help="Depot qui contient deja les GRIB Copernicus du manifeste (facultatif).")
     args = parser.parse_args()
 
     lignes = []
@@ -66,8 +93,14 @@ def main():
     noter(f"Dossier     : {RACINE}")
     noter(f"Python {platform.python_version()} | pandas {pandas.__version__} | duckdb {duckdb.__version__}")
 
+    noter("\n--- GRIB Copernicus (non versionnes, liste = docs/sources/manifeste_copernicus.csv) ---")
+    if args.grib_depuis:
+        copier_grib(args.grib_depuis, noter)
+    else:
+        noter("Option --grib-depuis absente : GRIB deja presents attendus (MD5 verifies par la pipeline)")
+
     noter("\n--- Copie des donnees brutes (non versionnees) dans data/brutes ---")
-    for relatif in FICHIERS_BRUTS:
+    for relatif in FICHIERS_BRUTS + FICHIERS_BRUTS_HISTORIQUE:
         source = args.brutes / relatif
         if not source.exists():
             sys.exit(f"Fichier brut manquant : {source}")
