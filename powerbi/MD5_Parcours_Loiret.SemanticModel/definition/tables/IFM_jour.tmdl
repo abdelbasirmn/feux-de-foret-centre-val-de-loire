@@ -25,7 +25,7 @@ table IFM_jour
 		formatString: 0.0 %
 		lineageTag: 3021a8bb-be56-4bd6-aace-8dd33d5adc43
 
-	measure 'Valeur seuil IFM' = SELECTEDVALUE(Seuil_IFM[Seuil IFM], 21.3)
+	measure 'Valeur seuil IFM' = 21.3
 		formatString: 0.0
 		lineageTag: b8c8b4f4-7a19-4706-abb3-c9b6a99af611
 
@@ -76,6 +76,10 @@ table IFM_jour
 
 	measure 'Titre graphique Q06 IFM' = "Part des jours avec au moins un feu, par classe d'IFM · Loiret, " & [Années couvertes] & " saisons"
 		lineageTag: bcdce4ed-f631-43e7-a2d9-9b19c1384073
+
+	measure 'IFM médian par niveau' = IF(ISBLANK(SELECTEDVALUE(IFM_jour[Niveau Météo des forêts J1])), BLANK(), MEDIAN(IFM_jour[IFM moyen]))
+		formatString: 0.0
+		lineageTag: c3e6907a-13be-495f-ab80-58676e170ece
 
 	column Date
 		dataType: dateTime

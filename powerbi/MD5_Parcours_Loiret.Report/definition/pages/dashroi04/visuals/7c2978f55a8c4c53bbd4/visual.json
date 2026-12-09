@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7c2978f55a8c4c53bbd4",
+  "position": {
+    "x": 332,
+    "y": 80,
+    "z": 4300,
+    "height": 150,
+    "width": 297,
+    "tabOrder": 4300
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ROI"
+                    }
+                  },
+                  "Property": "Coût total 3 ans"
+                }
+              },
+              "queryRef": "ROI.Coût total 3 ans",
+              "nativeQueryRef": "Coût total 3 ans"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

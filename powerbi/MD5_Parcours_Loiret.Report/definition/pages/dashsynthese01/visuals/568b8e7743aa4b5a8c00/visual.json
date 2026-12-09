@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "568b8e7743aa4b5a8c00",
+  "position": {
+    "x": 492,
+    "y": 80,
+    "z": 300,
+    "height": 130,
+    "width": 456,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feux"
+                    }
+                  },
+                  "Property": "Surface brûlée"
+                }
+              },
+              "queryRef": "Feux.Surface brûlée",
+              "nativeQueryRef": "Surface brûlée"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

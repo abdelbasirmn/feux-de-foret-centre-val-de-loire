@@ -10,7 +10,7 @@
       "nodes": [
         {
           "location": {
-            "x": 618.38305001469359,
+            "x": 2890.3830500146937,
             "y": -7.844697959845746
           },
           "nodeIndex": "Calendrier",
@@ -22,7 +22,7 @@
         },
         {
           "location": {
-            "x": 50,
+            "x": 2322,
             "y": 46.140412819754246
           },
           "nodeIndex": "Departements",
@@ -34,7 +34,7 @@
         },
         {
           "location": {
-            "x": 852.38305001469359,
+            "x": 3124.3830500146937,
             "y": 25
           },
           "nodeIndex": "Feux",
@@ -47,33 +47,7 @@
         },
         {
           "location": {
-            "x": 1086.3830500146937,
-            "y": 0
-          },
-          "nodeIndex": "Risque_jour",
-          "nodeLineageTag": "5ddca67d-1f5a-4c2b-9d5a-71c0020fdd7d",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 1479.5176589012945,
-            "y": 98
-          },
-          "nodeIndex": "Seuil",
-          "nodeLineageTag": "3359e3b0-59c2-4981-8da8-cae0998e02f7",
-          "size": {
-            "height": 104,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 1713.5176589012945,
+            "x": 3985.5176589012945,
             "y": 0
           },
           "nodeIndex": "IFM_jour",
@@ -86,13 +60,130 @@
         },
         {
           "location": {
-            "x": 2106.6522677878952,
-            "y": 98
+            "x": 0,
+            "y": 102.42234897992287
           },
-          "nodeIndex": "Seuil_IFM",
-          "nodeLineageTag": "3cd7cf50-9a9c-4b03-9574-cf169342c02a",
+          "nodeIndex": "Echeancier",
+          "nodeLineageTag": "31dbdf2d-abff-42ed-a2a8-a199a81d3e9a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 114.42234897992287
+          },
+          "nodeIndex": "P_Cout_jour",
+          "nodeLineageTag": "8a6d6b54-5173-4a4f-8c20-3c55b86e2a9e",
           "size": {
             "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 114.42234897992287
+          },
+          "nodeIndex": "P_Efficacite",
+          "nodeLineageTag": "78b68e00-261c-465b-a953-5273daca4b83",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 114.42234897992287
+          },
+          "nodeIndex": "P_Valeur_ha",
+          "nodeLineageTag": "1002045d-5a25-422c-b93e-1d01e941f149",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 78.422348979922873
+          },
+          "nodeIndex": "Risques",
+          "nodeLineageTag": "36e15616-df09-4c98-838e-7f0643818113",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 16.422348979922873
+          },
+          "nodeIndex": "ROI",
+          "nodeLineageTag": "4a4c18f7-0cbf-4b65-a1c1-20d1a95d9bdb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 66.422348979922873
+          },
+          "nodeIndex": "Scenarios",
+          "nodeLineageTag": "2c205300-4303-4524-927b-690cec1f0882",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4269.5176589012945,
+            "y": 30.422348979922873
+          },
+          "nodeIndex": "Axe_annees",
+          "nodeLineageTag": "63dbef27-de24-4e4b-a1e6-e2c9d4902c12",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4553.5176589012945,
+            "y": 66.422348979922873
+          },
+          "nodeIndex": "Communes",
+          "nodeLineageTag": "7e857295-14e7-4f64-8314-dcf5dc2459ff",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4837.5176589012945,
+            "y": 16.422348979922873
+          },
+          "nodeIndex": "Comparaison_dep",
+          "nodeLineageTag": "f76c4a82-0865-497f-a3ef-dc98657669c3",
+          "size": {
+            "height": 300,
             "width": 234
           },
           "zIndex": 0

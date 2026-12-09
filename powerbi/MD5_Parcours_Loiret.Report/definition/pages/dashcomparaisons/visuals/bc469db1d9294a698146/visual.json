@@ -1,0 +1,183 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bc469db1d9294a698146",
+  "position": {
+    "x": 20,
+    "y": 600,
+    "z": 60300,
+    "height": 460,
+    "width": 760,
+    "tabOrder": 60300
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Comparaison_dep"
+                    }
+                  },
+                  "Property": "Territoire"
+                }
+              },
+              "queryRef": "Comparaison_dep.Territoire",
+              "nativeQueryRef": "Territoire",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Comparaison_dep"
+                    }
+                  },
+                  "Property": "Jours de danger élevé par an (IFM ≥ 21,3)"
+                }
+              },
+              "queryRef": "Comparaison_dep.Jours de danger élevé par an (IFM ≥ 21,3)",
+              "nativeQueryRef": "Jours de danger élevé par an (IFM ≥ 21,3)",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Comparaison_dep"
+                    }
+                  },
+                  "Property": "Hectares brûlés pour 1 000 ha de forêt (2006-2025)"
+                }
+              },
+              "queryRef": "Comparaison_dep.Hectares brûlés pour 1 000 ha de forêt (2006-2025)",
+              "nativeQueryRef": "Hectares brûlés pour 1 000 ha de forêt (2006-2025)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#94A3B8'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C2410C'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Comparaison_dep"
+                          }
+                        },
+                        "Property": "Territoire"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Loiret'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Plus de jours dangereux ne veut pas dire plus de surface brûlée (1 point = 1 département)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

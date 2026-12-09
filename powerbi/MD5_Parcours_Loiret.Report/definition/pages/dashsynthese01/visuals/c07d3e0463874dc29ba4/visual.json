@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c07d3e0463874dc29ba4",
+  "position": {
+    "x": 964,
+    "y": 80,
+    "z": 600,
+    "height": 130,
+    "width": 456,
+    "tabOrder": 600
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ROI"
+                    }
+                  },
+                  "Property": "Jours IFM ≥ 38 par an"
+                }
+              },
+              "queryRef": "ROI.Jours IFM ≥ 38 par an",
+              "nativeQueryRef": "Jours IFM ≥ 38 par an"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

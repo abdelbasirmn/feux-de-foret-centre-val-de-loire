@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f6cc7678c5164d49b60a",
+  "position": {
+    "x": 1268,
+    "y": 80,
+    "z": 4600,
+    "height": 150,
+    "width": 297,
+    "tabOrder": 4600
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ROI"
+                    }
+                  },
+                  "Property": "Délai de retour"
+                }
+              },
+              "queryRef": "ROI.Délai de retour",
+              "nativeQueryRef": "Délai de retour"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

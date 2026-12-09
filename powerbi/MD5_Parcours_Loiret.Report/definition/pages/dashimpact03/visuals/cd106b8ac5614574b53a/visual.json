@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cd106b8ac5614574b53a",
+  "position": {
+    "x": 20,
+    "y": 110,
+    "z": 3100,
+    "height": 140,
+    "width": 456,
+    "tabOrder": 3100
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Axe_annees"
+                    }
+                  },
+                  "Property": "Hectares brûlés 2006-2025"
+                }
+              },
+              "queryRef": "Axe_annees.Hectares brûlés 2006-2025",
+              "nativeQueryRef": "Hectares brûlés 2006-2025"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

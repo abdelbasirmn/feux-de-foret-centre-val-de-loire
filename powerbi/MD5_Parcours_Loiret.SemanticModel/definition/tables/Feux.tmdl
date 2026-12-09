@@ -455,6 +455,13 @@ table Feux
 
 		annotation SummarizationSetBy = Automatic
 
+	column Feu = Feux[Nom de la commune] & " · " & FORMAT(Feux[Date], "dd/mm/yyyy") & " · n° " & Feux[Numéro]
+		dataType: string
+		lineageTag: b793232b-e3e1-47c5-8618-e30618e71bd9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Feux = m
 		mode: import
 		source =

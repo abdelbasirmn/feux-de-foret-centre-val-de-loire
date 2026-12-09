@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "d8104bcaa36f48f7a2a9",
+  "position": {
+    "x": 970,
+    "y": 215,
+    "z": 2100,
+    "height": 150,
+    "width": 290,
+    "tabOrder": 2100
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ROI"
+                    }
+                  },
+                  "Property": "Cible 2027 part des feux couverts"
+                }
+              },
+              "queryRef": "ROI.Cible 2027 part des feux couverts",
+              "nativeQueryRef": "Cible 2027 part des feux couverts"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

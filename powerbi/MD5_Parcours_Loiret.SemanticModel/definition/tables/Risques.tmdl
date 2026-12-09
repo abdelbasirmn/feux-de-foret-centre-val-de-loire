@@ -1,0 +1,47 @@
+table Risques
+	lineageTag: 36e15616-df09-4c98-838e-7f0643818113
+
+	column N°
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e9db9c0-31ee-462a-b3ad-1b251ef91d2f
+		summarizeBy: none
+		sourceColumn: N°
+
+		annotation SummarizationSetBy = Automatic
+
+	column Risque
+		dataType: string
+		lineageTag: 66e9a12c-579d-45be-ad22-1c837d7fc4c9
+		summarizeBy: none
+		sourceColumn: Risque
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conséquence
+		dataType: string
+		lineageTag: ed70d72a-5c03-4643-b59f-644e6c48a18d
+		summarizeBy: none
+		sourceColumn: Conséquence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Garde-fou
+		dataType: string
+		lineageTag: d6123475-9f5c-4c55-a439-c55bdcc867ed
+		summarizeBy: none
+		sourceColumn: Garde-fou
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Risques = m
+		mode: import
+		source =
+				let
+				    Source = #table({"N°", "Risque", "Conséquence", "Garde-fou"}, {{1, "Fausses alertes", "64 % des jours IFM ≥ 38 n'ont eu aucun feu (34 sur 53) : lassitude des équipes", "Suivre la part des jours de dispositif sans feu ; revoir le seuil si elle dépasse 80 %"}, {2, "Bénéfice irrégulier", "2019 et 2020 portent 86 % de la surface des jours IFM ≥ 38 : plusieurs saisons de suite peuvent coûter sans rien rapporter", "Juger sur 3 saisons au moins, pas sur une seule"}, {3, "Moyens retirés ailleurs (coût caché)", "Les agents mobilisés ne sont plus disponibles pour le secours à personne", "Suivre les délais d'intervention les jours de dispositif"}, {4, "Feux par temps calme", "23 feux (14 %) ont eu lieu avec un IFM faible : la règle ne les couvre pas", "Garder la capacité de base toute l'année"}, {5, "Hausse des jours à risque", "11 à 14 jours IFM ≥ 38 en 2019, 2020, 2022 : coût récurrent en hausse", "Revoir le budget chaque année avec le nombre de jours réel"}, {6, "Indice moyen ≠ lieu du feu", "L'IFM est une moyenne de 20 points ; il n'est pas le niveau officiel Météo des forêts", "Croiser avec la carte Météo des forêts chaque jour de dispositif"}}),
+				    Types = Table.TransformColumnTypes(Source, {{"N°", Int64.Type}, {"Risque", type text}, {"Conséquence", type text}, {"Garde-fou", type text}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

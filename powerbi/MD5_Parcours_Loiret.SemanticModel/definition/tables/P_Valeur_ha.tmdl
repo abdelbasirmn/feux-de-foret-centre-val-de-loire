@@ -1,0 +1,23 @@
+table P_Valeur_ha
+	lineageTag: 1002045d-5a25-422c-b93e-1d01e941f149
+
+	column 'Valeur hectare évité (€)'
+		dataType: double
+		formatString: #,0
+		lineageTag: af1990d7-5453-493c-928e-85a5aafb03e1
+		summarizeBy: none
+		sourceColumn: Valeur hectare évité (€)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition P_Valeur_ha = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Valeur hectare évité (€)"}, {{5000}, {22700}}),
+				    Types = Table.TransformColumnTypes(Source, {{"Valeur hectare évité (€)", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

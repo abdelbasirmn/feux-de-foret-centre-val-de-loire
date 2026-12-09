@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0afd4bfe34d64a248fc6",
+  "position": {
+    "x": 434,
+    "y": 215,
+    "z": 50200,
+    "height": 150,
+    "width": 186,
+    "tabOrder": 50200
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ROI"
+                    }
+                  },
+                  "Property": "Jours IFM ≥ 38 avec au moins un feu"
+                }
+              },
+              "queryRef": "ROI.Jours IFM ≥ 38 avec au moins un feu",
+              "nativeQueryRef": "Jours IFM ≥ 38 avec au moins un feu"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c32d4bc81b894410baed",
+  "position": {
+    "x": 1436,
+    "y": 110,
+    "z": 3200,
+    "height": 140,
+    "width": 456,
+    "tabOrder": 3200
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Axe_annees"
+                    }
+                  },
+                  "Property": "Hectares évités prévus 2027-2029"
+                }
+              },
+              "queryRef": "Axe_annees.Hectares évités prévus 2027-2029",
+              "nativeQueryRef": "Hectares évités prévus 2027-2029"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

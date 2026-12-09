@@ -5,7 +5,7 @@ model Model
 	dataAccessOptions
 		legacyRedirects
 
-annotation PBI_QueryOrder = ["DossierDepot","Feux","Departements","Calendrier","Risque_jour","Seuil","IFM_jour","Seuil_IFM"]
+annotation PBI_QueryOrder = ["DossierDepot","Feux","Departements","Calendrier","IFM_jour","ROI","Echeancier","Scenarios","Risques","Communes","Comparaison_dep","Axe_annees","P_Cout_jour","P_Valeur_ha","P_Efficacite"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
@@ -14,8 +14,15 @@ annotation PBI_ProTooling = ["DevMode"]
 ref table Calendrier
 ref table Departements
 ref table Feux
-ref table Risque_jour
-ref table Seuil
 ref table IFM_jour
-ref table Seuil_IFM
+ref table ROI
+ref table Echeancier
+ref table Scenarios
+ref table Risques
+ref table P_Cout_jour
+ref table P_Valeur_ha
+ref table P_Efficacite
+ref table Communes
+ref table Comparaison_dep
+ref table Axe_annees
 

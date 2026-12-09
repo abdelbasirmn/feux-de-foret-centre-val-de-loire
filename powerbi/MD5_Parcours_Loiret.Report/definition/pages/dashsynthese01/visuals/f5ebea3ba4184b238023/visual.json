@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f5ebea3ba4184b238023",
+  "position": {
+    "x": 20,
+    "y": 80,
+    "z": 200,
+    "height": 130,
+    "width": 456,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feux"
+                    }
+                  },
+                  "Property": "Nombre de feux"
+                }
+              },
+              "queryRef": "Feux.Nombre de feux",
+              "nativeQueryRef": "Nombre de feux"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
