@@ -5,8 +5,8 @@
     "x": 19.200000000000003,
     "y": 226.90909090909093,
     "z": 60100,
-    "height": 832.58181818181822,
-    "width": 930.32727272727277,
+    "height": 403,
+    "width": 930.3272727272728,
     "tabOrder": 60100
   },
   "visual": {
@@ -131,7 +131,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Où brûle le Loiret : hectares brûlés par commune, 2006-2025 (taille du cercle = hectares)'"
+                  "Value": "'Où ? Hectares brûlés par commune, 2006-2025 (taille du cercle = hectares)'"
                 }
               }
             }

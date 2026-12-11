@@ -3,9 +3,9 @@
   "pageOrder": [
     "dashsynthese01",
     "dashcomparaisons",
-    "dashreco02",
-    "dashimpact03",
-    "dashroi04"
+    "dashreco1",
+    "dashreco2",
+    "dashplan"
   ],
-  "activePageName": "dashroi04"
+  "activePageName": "dashsynthese01"
 }

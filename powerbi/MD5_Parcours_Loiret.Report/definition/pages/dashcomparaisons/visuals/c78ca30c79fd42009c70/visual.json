@@ -10,7 +10,7 @@
     "tabOrder": 60100
   },
   "visual": {
-    "visualType": "map",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -32,7 +32,7 @@
             }
           ]
         },
-        "Size": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -49,53 +49,25 @@
               "nativeQueryRef": "Hectares brûlés 2006-2025 par département"
             }
           ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Comparaison_dep"
-                        }
-                      },
-                      "Property": "Longitude"
-                    }
-                  },
-                  "Function": 1
-                }
-              },
-              "queryRef": "Avg(Comparaison_dep.Longitude)",
-              "nativeQueryRef": "Longitude"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Comparaison_dep"
-                        }
-                      },
-                      "Property": "Latitude"
-                    }
-                  },
-                  "Function": 1
-                }
-              },
-              "queryRef": "Avg(Comparaison_dep.Latitude)",
-              "nativeQueryRef": "Latitude"
-            }
-          ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Comparaison_dep"
+                  }
+                },
+                "Property": "Hectares brûlés 2006-2025 par département"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -157,13 +129,59 @@
           }
         }
       ],
-      "categoryLabels": [
+      "labels": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -185,7 +203,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hectares brûlés 2006-2025 par département (taille du cercle)'"
+                  "Value": "'Hectares brûlés 2006-2025 : le Loiret en tête des 6 départements'"
                 }
               }
             }

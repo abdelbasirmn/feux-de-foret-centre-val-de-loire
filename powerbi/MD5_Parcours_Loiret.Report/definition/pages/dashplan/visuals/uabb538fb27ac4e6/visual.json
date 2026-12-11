@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "uabb538fb27ac4e6",
+  "position": {
+    "x": 940,
+    "y": 685,
+    "z": 43000,
+    "height": 375,
+    "width": 960,
+    "tabOrder": 43000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Statut des chiffres",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Mesuré (BDIFF × Copernicus × BD Forêt, 15 saisons) : feux, hectares, jours de sortie, feux et hectares anticipés. Test 2025 avec Météo des forêts.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sourcé : budget du SDIS 45 en 2022 (55 M€, DGSCGC) ; indemnité des pompiers volontaires (9,35 €/h).",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Estimé : 22 700 € par hectare (coût national de la lutte ÷ hectares brûlés par an) ; surévalué pour le Loiret.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Hypothèses : équipe de 4 pompiers × 8 h ≈ 300 €/jour (sans carburant) ; 5 000 €/ha (prudent) ; efficacité 10 / 25 / 50 % = hypothèse critique.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Limites : le gain dépend des années sèches (sans 2009, 2011, 2017 : gain avant l'été divisé par 2 ; sans les 2 plus grands feux : été 21 ha/an au lieu de 53).",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontWeight": "normal",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

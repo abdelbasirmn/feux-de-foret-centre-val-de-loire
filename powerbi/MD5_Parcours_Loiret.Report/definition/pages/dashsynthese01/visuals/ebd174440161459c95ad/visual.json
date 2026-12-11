@@ -85,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Feux par mois (années choisies), selon le danger IFM du jour'"
+                  "Value": "'Quand ? Au printemps, les feux partent avec un IFM bas ; l''été, avec un IFM élevé'"
                 }
               }
             }

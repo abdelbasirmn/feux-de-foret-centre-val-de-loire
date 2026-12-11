@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "85091027f78944329dda",
   "position": {
-    "x": 600,
+    "x": 1320,
     "y": 80,
     "z": 60200,
     "height": 500,
-    "width": 1300,
+    "width": 580,
     "tabOrder": 60200
   },
   "visual": {
@@ -42,11 +42,11 @@
                       "Entity": "Comparaison_dep"
                     }
                   },
-                  "Property": "% des feux tombés un jour d'alerte (IFM ≥ 21,3)"
+                  "Property": "% des feux hors saison Météo des forêts"
                 }
               },
-              "queryRef": "Comparaison_dep.% des feux tombés un jour d'alerte (IFM ≥ 21,3)",
-              "nativeQueryRef": "% des feux tombés un jour d'alerte (IFM ≥ 21,3)"
+              "queryRef": "Comparaison_dep.% des feux hors saison Météo des forêts",
+              "nativeQueryRef": "% des feux hors saison Météo des forêts"
             },
             {
               "field": {
@@ -56,11 +56,11 @@
                       "Entity": "Comparaison_dep"
                     }
                   },
-                  "Property": "% des hectares brûlés un jour d'alerte (IFM ≥ 21,3)"
+                  "Property": "% des hectares brûlés hors saison Météo des forêts"
                 }
               },
-              "queryRef": "Comparaison_dep.% des hectares brûlés un jour d'alerte (IFM ≥ 21,3)",
-              "nativeQueryRef": "% des hectares brûlés un jour d'alerte (IFM ≥ 21,3)"
+              "queryRef": "Comparaison_dep.% des hectares brûlés hors saison Météo des forêts",
+              "nativeQueryRef": "% des hectares brûlés hors saison Météo des forêts"
             }
           ]
         }
@@ -101,7 +101,7 @@
             }
           },
           "selector": {
-            "metadata": "Comparaison_dep.% des feux tombés un jour d'alerte (IFM ≥ 21,3)"
+            "metadata": "Comparaison_dep.% des feux hors saison Météo des forêts"
           }
         },
         {
@@ -119,7 +119,7 @@
             }
           },
           "selector": {
-            "metadata": "Comparaison_dep.% des hectares brûlés un jour d'alerte (IFM ≥ 21,3)"
+            "metadata": "Comparaison_dep.% des hectares brûlés hors saison Météo des forêts"
           }
         }
       ],
@@ -151,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'L''indice IFM prévient-il les feux ? % des feux (bleu) et % des hectares (orange) tombés un jour d''alerte IFM ≥ 21,3'"
+                  "Value": "'Feux avant le 4 juin ou après le 1er octobre (pas de Météo des forêts) : % des feux (bleu) et % des hectares (orange). Région 34 % / 22 %, France 43 % / 28 %'"
                 }
               }
             }

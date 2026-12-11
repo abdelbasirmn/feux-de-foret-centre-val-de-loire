@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "u099ed4ad8562470",
+  "position": {
+    "x": 20,
+    "y": 5,
+    "z": 5000,
+    "height": 70,
+    "width": 1460,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Reco 1 · avant le 4 juin et après le 1er octobre, Météo des forêts ne publie rien : patrouiller si l'IFM atteint 11,2, en priorité dans les grandes forêts",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

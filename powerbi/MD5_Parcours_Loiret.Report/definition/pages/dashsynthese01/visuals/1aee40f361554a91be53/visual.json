@@ -288,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Part des hectares brûlés selon le danger IFM du jour'"
+                  "Value": "'84 % des hectares brûlent un jour d''IFM ≥ 21,3 (danger élevé ou plus)'"
                 }
               }
             }
