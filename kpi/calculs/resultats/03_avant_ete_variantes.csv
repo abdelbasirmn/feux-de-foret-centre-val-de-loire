@@ -1,0 +1,4 @@
+variante;saisons;feux_hors_saison;hectares_hors_saison;feux_couverts;part_feux_couverts;hectares_couverts;proba_feu_jour_ordinaire;proba_feu_jour_patrouille;jours_par_an;equipes;cout_par_an;part_budget_sdis;ha_couverts_par_an;gain_prudent;gain_central;gain_optimiste;bilan_central;point_mort_valeur_centrale;point_mort_valeur_basse
+15 saisons, 1 CCF (recommandation);15;41;145,9;24;0,585;81,0;0,01;0,068;19,5;1;5860;0,00011;5,4;2699;30636;61271;24776;0,048;0,217
+15 saisons, 2 CCF;15;41;145,9;24;0,585;81,0;0,01;0,068;19,5;2;11720;0,00021;5,4;2699;30636;61271;18916;0,096;0,434
+12 saisons sans 2009, 2011, 2017, 1 CCF;12;24;51,8;14;0,583;37,5;0,007;0,058;17,3;1;5200;9e-05;3,13;1564;17756;35511;12556;0,073;0,332

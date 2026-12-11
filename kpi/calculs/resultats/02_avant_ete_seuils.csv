@@ -1,0 +1,6 @@
+seuil_ifm;feux_hors_saison;feux_couverts;part_feux_couverts;hectares_couverts;part_jours_patrouille_sans_feu;proba_feu_jour_patrouille;jours_par_an;equipes;cout_par_an;part_budget_sdis;ha_couverts_par_an;gain_prudent;gain_central;gain_optimiste;bilan_central;point_mort_valeur_centrale;point_mort_valeur_basse
+5,0;41;36;0,878;109,2;0,959;0,041;51,9;1;15580;0,00028;7,28;3640;41312;82625;25732;0,094;0,428
+8,0;41;30;0,732;99,0;0,948;0,052;33,5;1;10060;0,00018;6,6;3300;37453;74906;27393;0,067;0,305
+11,2;41;24;0,585;81,0;0,932;0,068;19,5;1;5860;0,00011;5,4;2699;30636;61271;24776;0,048;0,217
+15,0;41;12;0,293;36,9;0,933;0,067;10,9;1;3260;6e-05;2,46;1230;13959;27917;10699;0,058;0,265
+21,3;41;7;0,171;17,3;0,895;0,105;3,8;1;1140;2e-05;1,16;578;6562;13124;5422;0,043;0,197

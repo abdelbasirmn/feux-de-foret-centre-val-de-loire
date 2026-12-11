@@ -1,0 +1,5 @@
+variante;saisons;feux_ete;hectares_ete;feux_dans_zone;part_hectares_dans_zone;feux_couverts;part_feux_couverts;hectares_couverts;part_jours_alerte_sans_feu;jours_par_an;equipes;cout_par_an;part_budget_sdis;ha_couverts_par_an;gain_prudent;gain_central;gain_optimiste;bilan_central;point_mort_valeur_centrale;point_mort_valeur_basse
+15 saisons (recommandation);15;122;1083,2;100;0,783;73;0,598;801,0;0,827;28,2;2;16920;0,00031;53,4;26701;303059;606118;286139;0,014;0,063
+Sans les 2 plus grands feux (Manchecourt 2019, Vienne-en-Val 2020);15;120;593,2;98;0,603;71;0,592;311,0;0,827;28,2;2;16920;0,00031;20,74;10368;117676;235351;100756;0,036;0,163
+Période de choix 2006-2015;6;36;85,1;28;0,48;17;0,472;23,9;0,835;19,2;2;11500;0,00021;3,98;1989;22577;45153;11077;0,127;0,578
+Période de test 2016-2025;9;86;998,1;72;0,808;56;0,651;777,2;0,825;34,2;2;20533;0,00037;86,35;43176;490047;980094;469514;0,01;0,048
