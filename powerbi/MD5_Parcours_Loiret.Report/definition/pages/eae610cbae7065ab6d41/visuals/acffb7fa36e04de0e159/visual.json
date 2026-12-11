@@ -1,1 +1,66 @@
-{"$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json","name":"acffb7fa36e04de0e159","position":{"x":65.147794213902344,"y":327.54863201989792,"z":1000,"height":38.0028799581097,"width":684.05183924597463,"tabOrder":1000},"visual":{"visualType":"textbox","objects":{"general":[{"properties":{"paragraphs":[{"textRuns":[{"value":"LACANAU  est la commune la plus touchée de Gironde. ","textStyle":{"fontWeight":"bold","fontSize":"12pt"}}]},{"textRuns":[{"value":""}]}]}}]},"drillFilterOtherVisuals":true}}
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "acffb7fa36e04de0e159",
+  "position": {
+    "x": 65.147794213902344,
+    "y": 327.54863201989792,
+    "z": 1000,
+    "height": 65.0028799581097,
+    "width": 684.05183924597463,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feux"
+                    }
+                  },
+                  "Property": "Texte commune"
+                }
+              },
+              "queryRef": "Feux.Texte commune",
+              "nativeQueryRef": "Texte commune"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

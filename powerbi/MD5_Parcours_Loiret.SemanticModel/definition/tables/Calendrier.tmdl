@@ -1,0 +1,58 @@
+table Calendrier
+	lineageTag: 8eec9832-2e49-4619-b566-a16646923b08
+	dataCategory: Time
+
+	measure 'Part causes inconnues' =
+			DIVIDE(
+			    CALCULATE(
+			        [Nombre de feux],
+			        Feux[Nature] = "Inconnue"
+			    ),
+			    [Nombre de feux]
+			)
+		formatString: 0.0 %
+		lineageTag: 4705fe5f-9fdd-41c1-be7c-2f9c2fb7feaf
+
+	column Date
+		dataType: dateTime
+		isKey
+		isNullable: false
+		formatString: Short Date
+		lineageTag: 906d6157-e577-40d8-aa5c-cd9892a113c8
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Année
+		dataType: int64
+		lineageTag: 8178a9c8-e0d0-4f9e-8ba3-2a3e135aed60
+		summarizeBy: none
+		sourceColumn: Année
+
+	column Mois
+		dataType: string
+		lineageTag: 2d036c26-4e91-4dba-93c2-350e558b848c
+		summarizeBy: none
+		sourceColumn: Mois
+		sortByColumn: 'Numéro mois'
+
+	column 'Numéro mois'
+		dataType: int64
+		lineageTag: d8b56c37-6a17-43b9-9cda-e08abc761543
+		summarizeBy: none
+		sourceColumn: Numéro mois
+
+	partition Calendrier = m
+		mode: import
+		source =
+				let
+				    Dates = List.Dates(#date(2015, 1, 1), Duration.Days(#date(2025, 12, 31) - #date(2015, 1, 1)) + 1, #duration(1, 0, 0, 0)),
+				    Table0 = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    Typee = Table.TransformColumnTypes(Table0, {{"Date", type date}}),
+				    Annee = Table.AddColumn(Typee, "Année", each Date.Year([Date]), Int64.Type),
+				    Mois = Table.AddColumn(Annee, "Mois", each Date.MonthName([Date], "fr-FR"), type text),
+				    NumMois = Table.AddColumn(Mois, "Numéro mois", each Date.Month([Date]), Int64.Type)
+				in
+				    NumMois
+

@@ -1,1 +1,66 @@
-{"$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json","name":"dec003507da65500b9a8","position":{"x":711.27272727272725,"y":1071.2727272727273,"z":16000,"height":56.727272727272727,"width":606.54545454545462,"tabOrder":16000},"visual":{"visualType":"textbox","objects":{"general":[{"properties":{"paragraphs":[{"textRuns":[{"value":"Le mois d'août concentre le plus de départs de feu. Juillet et août représentent ensemble 44,1 % des incendies.","textStyle":{"fontWeight":"bold","fontSize":"14pt"}}],"horizontalTextAlignment":"center"}]}}]},"drillFilterOtherVisuals":true}}
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "dec003507da65500b9a8",
+  "position": {
+    "x": 711.27272727272725,
+    "y": 1011.2727272727273,
+    "z": 16000,
+    "height": 116.72727272727272,
+    "width": 606.54545454545462,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feux"
+                    }
+                  },
+                  "Property": "Texte mois"
+                }
+              },
+              "queryRef": "Feux.Texte mois",
+              "nativeQueryRef": "Texte mois"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
