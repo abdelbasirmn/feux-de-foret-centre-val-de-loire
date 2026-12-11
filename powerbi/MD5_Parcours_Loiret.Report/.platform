@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MD5_Parcours_Loiret"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8da88ce3-43c7-4996-8f39-5c9067318c3f"
+  }
+}

@@ -1,0 +1,5 @@
+expression DossierDepot = "C:\Users\kamma\feux-de-foret-centre-val-de-loire" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d76f0445-2633-4b49-b7f5-a38f7057f360
+
+	annotation PBI_ResultType = Text
+
