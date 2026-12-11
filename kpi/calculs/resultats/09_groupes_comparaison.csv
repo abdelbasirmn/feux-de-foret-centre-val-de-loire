@@ -1,0 +1,5 @@
+groupe;feux;hectares;surface_par_feu
+K1 traité : hors saison, jours IFM >= 11,2;24;81,0;3,37
+K1 témoin : hors saison, jours IFM < 11,2;17;64,9;3,82
+K3 traité : été, zone 500 ha, jours IFM >= 21,3;73;801,0;10,97
+K3 témoin : été, hors zone, jours IFM >= 21,3;18;219,1;12,17
