@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "7d295e752e44937db477",
   "position": {
-    "x": 64.444444444444443,
-    "y": 47.777777777777779,
+    "x": 64.44444444444444,
+    "y": 47.77777777777778,
     "z": 0,
-    "height": 280.49744730985731,
-    "width": 685.86150019636079,
+    "height": 280.4974473098573,
+    "width": 685.8615001963608,
     "tabOrder": 0
   },
   "visual": {
@@ -20,36 +20,6 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Departements"
-                    }
-                  },
-                  "Property": "Zone"
-                }
-              },
-              "queryRef": "Departements.Zone",
-              "nativeQueryRef": "Zone",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Departements"
-                    }
-                  },
-                  "Property": "Nom du département"
-                }
-              },
-              "queryRef": "Departements.Nom du département",
-              "nativeQueryRef": "Nom du département",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
                       "Entity": "Feux"
                     }
                   },
@@ -58,7 +28,7 @@
               },
               "queryRef": "Feux.Nom de la commune",
               "nativeQueryRef": "Nom de la commune",
-              "active": false
+              "active": true
             }
           ]
         },
@@ -83,32 +53,6 @@
       },
       "sortDefinition": {
         "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Departements"
-                  }
-                },
-                "Property": "Zone"
-              }
-            },
-            "direction": "Ascending"
-          },
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Departements"
-                  }
-                },
-                "Property": "Nom du département"
-              }
-            },
-            "direction": "Ascending"
-          },
           {
             "field": {
               "Column": {

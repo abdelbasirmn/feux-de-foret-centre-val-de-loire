@@ -73,7 +73,7 @@ table Feux
 			)
 		lineageTag: 05caa4a4-5419-4402-8f14-b8270ae77cd8
 
-	measure Titre = "Top 5 des communes · " & [Contexte du filtre] & " · " & FORMAT([Surface brûlée (ha)] + 0, "#,0.0") & " ha"
+	measure Titre = "Top 5 des communes · " & [Contexte du filtre] & IF([Nombre de feux] > 0, " · " & FORMAT([Surface brûlée (ha)] + 0, "#,0.0") & " ha", "")
 		lineageTag: c0eccbb8-ed92-4721-b3b3-d00b708d8d4a
 
 	measure 'Surface brûlée' = IF(ISBLANK([Surface brûlée (ha)]), "Aucun feu enregistré", FORMAT([Surface brûlée (ha)], "#,0.0") & " ha")
@@ -276,10 +276,10 @@ table Feux
 			    [Département affiché] & ", " & per & IF(ISBLANK([Nombre de feux]), " · aucun feu enregistré pour cette sélection", "")
 		lineageTag: 9e22c6b8-ccda-4ab9-a218-b7e1cb7552fb
 
-	measure 'Titre surface par année' = "Surface brûlée par année (ha) · " & [Contexte du filtre] & " · total " & FORMAT([Surface brûlée (ha)] + 0, "#,0.0") & " ha"
+	measure 'Titre surface par année' = "Surface brûlée par année (ha) · " & [Contexte du filtre] & IF([Nombre de feux] > 0, " · total " & FORMAT([Surface brûlée (ha)] + 0, "#,0.0") & " ha", "")
 		lineageTag: ff4fe4ca-6027-4729-9ff2-c344864e1f92
 
-	measure 'Titre feux par année' = "Nombre de feux par année · " & [Contexte du filtre] & " · total " & ([Nombre de feux] + 0) & " feux"
+	measure 'Titre feux par année' = "Nombre de feux par année · " & [Contexte du filtre] & IF([Nombre de feux] > 0, " · total " & ([Nombre de feux] + 0) & " feux", "")
 		lineageTag: a9839e51-23f3-4725-ab38-bd75da115454
 
 	measure 'Titre surface par zone' = "Surface brûlée par zone (ha) · " & [Contexte du filtre]
@@ -309,7 +309,7 @@ table Feux
 	measure 'Titre écart départements' = "Surface brûlée par département et écart à la moyenne · " & [Contexte du filtre]
 		lineageTag: 0609936e-82d2-4496-a67e-94921cfa7966
 
-	measure 'Titre liste des feux' = "Liste des feux · " & [Contexte du filtre] & " · " & ([Nombre de feux] + 0) & " feux"
+	measure 'Titre liste des feux' = "Liste des feux · " & [Contexte du filtre] & IF([Nombre de feux] > 0, " · " & ([Nombre de feux] + 0) & " feux", "")
 		lineageTag: ec1499e4-21a5-442a-a47f-2ff3b29f0393
 
 	measure 'Département affiché' = IF(ISFILTERED(Departements[Nom du département]), SELECTEDVALUE(Departements[Nom du département], "plusieurs départements"), "Loiret")
