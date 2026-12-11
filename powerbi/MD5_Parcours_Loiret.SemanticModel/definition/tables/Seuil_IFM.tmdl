@@ -1,0 +1,23 @@
+table Seuil_IFM
+	lineageTag: 3cd7cf50-9a9c-4b03-9574-cf169342c02a
+
+	column 'Seuil IFM'
+		dataType: double
+		formatString: 0.0
+		lineageTag: a77aff4b-710d-41fc-8de7-b363b04a486f
+		summarizeBy: none
+		sourceColumn: Seuil IFM
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Seuil_IFM = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromList({5.2, 11.2, 15, 21.3, 30, 38, 50}, Splitter.SplitByNothing(), {"Seuil IFM"}),
+				    Types = Table.TransformColumnTypes(Source, {{"Seuil IFM", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+
