@@ -1,6 +1,6 @@
 # 05 — Décisions et catalogue des indicateurs
 
-> Les termes de données (BDIFF, IFM, Météo des forêts, BD Forêt, code INSEE…) sont définis dans le **glossaire du projet** ([docs/glossaire.md](../docs/glossaire.md), version complète en cours dans `docs/glossaire/glossaire.md`). Ils ne sont pas recopiés ici. Ce fichier ne garde que les décisions et les indicateurs propres au dossier KPI.
+> Les termes de données (BDIFF, IFM, Météo des forêts, BD Forêt, code INSEE…) et le vocabulaire de la méthode sont définis dans le **glossaire du dossier** : [06_glossaire.md](06_glossaire.md). Ce fichier ne garde que les décisions et les indicateurs propres au dossier KPI.
 
 ## A. Décisions
 
