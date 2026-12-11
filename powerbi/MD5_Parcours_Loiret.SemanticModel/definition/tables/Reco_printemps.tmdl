@@ -1,0 +1,171 @@
+table Reco_printemps
+	lineageTag: 03c53a3c-c7db-4b60-84c7-9f98f72f5b3a
+
+	measure 'Seuil choisi' = SELECTEDVALUE(Reco_printemps[Seuil IFM], 11.2)
+		formatString: 0.0
+		lineageTag: 5e359d97-38b5-425d-b323-dad1f8a3cf8d
+
+	measure 'Saisons couvertes' = CALCULATE(DISTINCTCOUNT(IFM_jour[Année]), IFM_jour[Couverture BDIFF confirmée] = TRUE())
+		formatString: 0
+		lineageTag: b77725cf-90c8-4501-9074-35dbc9bfbf2e
+
+	measure 'Feux hors saison' = CALCULATE(SUM(IFM_jour[Nombre de feux]), IFM_jour[Saison MdF] = "Hors saison (sans indice publié)", IFM_jour[Couverture BDIFF confirmée] = TRUE()) + 0
+		formatString: 0
+		lineageTag: c98a8214-73e2-4095-8b26-ef0803bf1959
+
+	measure 'Hectares hors saison' = CALCULATE(SUM(IFM_jour[Surface (ha)]), IFM_jour[Saison MdF] = "Hors saison (sans indice publié)", IFM_jour[Couverture BDIFF confirmée] = TRUE()) + 0
+		formatString: #,0
+		lineageTag: a7bed658-24a0-491b-844c-37732668c1e5
+
+	measure '% des feux hors saison' = DIVIDE([Feux hors saison], CALCULATE(SUM(IFM_jour[Nombre de feux]), IFM_jour[Couverture BDIFF confirmée] = TRUE()))
+		formatString: 0 %
+		lineageTag: d3fbf804-fa90-48f0-99ee-589aa9334ba9
+
+	measure 'Feux anticipés par la reco' = VAR s = [Seuil choisi] RETURN CALCULATE(SUM(IFM_jour[Nombre de feux]), IFM_jour[Saison MdF] = "Hors saison (sans indice publié)", IFM_jour[Couverture BDIFF confirmée] = TRUE(), IFM_jour[IFM moyen] >= s) + 0
+		formatString: 0
+		lineageTag: c4379eb2-d85d-4992-a9c1-29f28fd5373f
+
+	measure 'Hectares anticipés par la reco' = VAR s = [Seuil choisi] RETURN CALCULATE(SUM(IFM_jour[Surface (ha)]), IFM_jour[Saison MdF] = "Hors saison (sans indice publié)", IFM_jour[Couverture BDIFF confirmée] = TRUE(), IFM_jour[IFM moyen] >= s) + 0
+		formatString: #,0
+		lineageTag: 7016e1a3-fd61-4399-b13e-a57b8abb63d3
+
+	measure 'Feux non anticipés aujourd hui' = [Feux hors saison]
+		formatString: 0
+		lineageTag: 30a9c409-42aa-412c-a3e4-e74ad6e690cb
+
+	measure 'Feux non anticipés avec la reco' = [Feux hors saison] - [Feux anticipés par la reco]
+		formatString: 0
+		lineageTag: 882501b1-814b-41b0-8652-40fe408e9cb2
+
+	measure '% feux non anticipés aujourd hui' = DIVIDE([Feux non anticipés aujourd hui], [Feux hors saison])
+		formatString: 0 %
+		lineageTag: c1514280-000c-4ba1-8a9d-0548f52a02e4
+
+	measure '% feux non anticipés avec la reco' = DIVIDE([Feux non anticipés avec la reco], [Feux hors saison])
+		formatString: 0 %
+		lineageTag: 9bce5a30-97ee-478d-9864-4c9fd03e510a
+
+	measure 'Hectares non anticipés aujourd hui' = [Hectares hors saison]
+		formatString: #,0
+		lineageTag: be07c59c-3506-4011-8d50-0581f18de4f3
+
+	measure 'Hectares non anticipés avec la reco' = [Hectares hors saison] - [Hectares anticipés par la reco]
+		formatString: #,0
+		lineageTag: a12b5fc2-a703-40ae-a8d8-9b7cb4d5a880
+
+	measure 'Jours de vigilance' = VAR s = [Seuil choisi] RETURN CALCULATE(COUNTROWS(IFM_jour), IFM_jour[Saison MdF] = "Hors saison (sans indice publié)", IFM_jour[Couverture BDIFF confirmée] = TRUE(), IFM_jour[IFM moyen] >= s) + 0
+		formatString: 0
+		lineageTag: f0d9797e-5bd4-4562-89b9-473495c7e383
+
+	measure 'Jours de vigilance par an' = DIVIDE([Jours de vigilance], [Saisons couvertes])
+		formatString: 0.0
+		lineageTag: 3e93a034-dfdb-4046-9c9e-008cc6f80820
+
+	measure 'Jours de vigilance aujourd hui' = 0
+		formatString: 0
+		lineageTag: 970d5435-c78c-416d-bcbe-bb4456a5cef8
+
+	measure '% jours de vigilance sans feu' = VAR s = [Seuil choisi] RETURN 1 - DIVIDE(CALCULATE(COUNTROWS(IFM_jour), IFM_jour[Saison MdF] = "Hors saison (sans indice publié)", IFM_jour[Couverture BDIFF confirmée] = TRUE(), IFM_jour[IFM moyen] >= s, IFM_jour[Jour avec feu] = TRUE()), [Jours de vigilance])
+		formatString: 0 %
+		lineageTag: 99640fa5-3101-4a11-ab9b-f6c7ebac56d8
+
+	measure '% feux hors saison couverts' = DIVIDE([Feux anticipés par la reco], [Feux hors saison])
+		formatString: 0 %
+		lineageTag: 80f02298-fbb1-4081-bfc7-2c6a1111f9ff
+
+	measure 'Coût patrouille par jour (€)' = 300
+		formatString: #,0 €
+		lineageTag: e085713b-6709-4a7e-84c7-4cadb786ea55
+
+	measure 'Coût par an (€)' = [Jours de vigilance par an] * [Coût patrouille par jour (€)]
+		formatString: #,0 €
+		lineageTag: d53cd634-a15a-4881-bb1a-24df4b436326
+
+	measure 'Coût aujourd hui (€)' = 0
+		formatString: #,0 €
+		lineageTag: 78646995-c217-4d3d-980c-2c4fc6c317f9
+
+	measure 'Hectares anticipés par an' = DIVIDE([Hectares anticipés par la reco], [Saisons couvertes])
+		formatString: 0.0
+		lineageTag: a180eef1-98d7-40b0-a236-abbeedb4a7f8
+
+	measure 'Gain par an (€)' = [Hectares anticipés par an] * SELECTEDVALUE(Scenarios_printemps[Efficacité], 0.25) * SELECTEDVALUE(Scenarios_printemps[Valeur ha (€)], 22700)
+		formatString: #,0 €
+		lineageTag: 855617be-b876-455e-9043-8847e414e8cb
+
+	measure 'Bilan par an (€)' = [Gain par an (€)] - [Coût par an (€)]
+		formatString: #,0 €
+		lineageTag: a42e3a20-b59c-4f9c-8a42-0c98e1a6ac24
+
+	measure 'Point mort : % des hectares à éviter' = DIVIDE([Coût par an (€)], [Hectares anticipés par an] * 22700)
+		formatString: 0.0 %
+		lineageTag: 8ac88b16-a33c-4df9-9818-87dc3064d9f5
+
+	measure 'Point mort prudent : % des hectares à éviter' = DIVIDE([Coût par an (€)], [Hectares anticipés par an] * 5000)
+		formatString: 0.0 %
+		lineageTag: 97cf434d-0235-451e-a00f-642f3a345022
+
+	measure 'Part du budget SDIS 2022' = DIVIDE([Coût par an (€)], 55000000)
+		formatString: 0.000 %
+		lineageTag: ddd666fc-ce94-4687-acc9-91e4b5b97bc8
+
+	measure 'Hectares évités par saison' = IF([Saisons couvertes] > 0, [Hectares anticipés par la reco] * SELECTEDVALUE(Scenarios_printemps[Efficacité], 0.25))
+		formatString: 0.0
+		lineageTag: 02eb913e-8963-4cd2-9d16-3ab7198e45bb
+
+	measure 'Gain par saison (€)' = IF([Saisons couvertes] > 0, [Hectares anticipés par la reco] * SELECTEDVALUE(Scenarios_printemps[Efficacité], 0.25) * SELECTEDVALUE(Scenarios_printemps[Valeur ha (€)], 22700))
+		formatString: #,0 €
+		lineageTag: 73fc00b1-0d59-49dc-bb95-8614f49565de
+
+	measure 'Coût par saison (€)' = IF([Saisons couvertes] > 0, [Jours de vigilance] * [Coût patrouille par jour (€)])
+		formatString: #,0 €
+		lineageTag: e90fc9c8-4721-4cad-9142-1815a30b1cb9
+
+	measure 'Bilan sur 15 saisons (€)' = [Hectares anticipés par la reco] * SELECTEDVALUE(Scenarios_printemps[Efficacité], 0.25) * SELECTEDVALUE(Scenarios_printemps[Valeur ha (€)], 22700) - [Jours de vigilance] * [Coût patrouille par jour (€)]
+		formatString: #,0 €
+		lineageTag: eb053848-765f-4c02-83c1-f9551a84eee5
+
+	measure 'Bilan de la saison (€)' = [Gain par saison (€)] - [Coût par saison (€)]
+		formatString: #,0 €
+		lineageTag: ecbd40f0-6797-4b5c-beec-9958ae5b6473
+
+	measure 'Gain cumulé prévu (€)' = IF(HASONEVALUE(Prevision[Année prévue]), [Gain par an (€)] * (SELECTEDVALUE(Prevision[Année prévue]) - 2026))
+		formatString: #,0 €
+		lineageTag: b19a2ed4-764e-407a-8d22-1f6876a26795
+
+	measure 'Coût cumulé prévu (€)' = IF(HASONEVALUE(Prevision[Année prévue]), [Coût par an (€)] * (SELECTEDVALUE(Prevision[Année prévue]) - 2026))
+		formatString: #,0 €
+		lineageTag: 68ca786a-be0b-47ce-a4b8-98ff4c95e6e3
+
+	measure 'Bilan cumulé prévu (€)' = [Gain cumulé prévu (€)] - [Coût cumulé prévu (€)]
+		formatString: #,0 €
+		lineageTag: f69341bb-9ce1-463c-9195-ec41f7acb88b
+
+	measure 'Hectares hors saison (carte)' = CALCULATE(SUM(Feux[Surface (ha)]), Feux[Saison MdF] = "Hors saison (sans indice publié)")
+		formatString: 0.0
+		lineageTag: 56778bd7-aa6c-4bdf-a928-f10ea8b46100
+
+	measure 'Feux hors saison (carte)' = CALCULATE(COUNTROWS(Feux), Feux[Saison MdF] = "Hors saison (sans indice publié)")
+		formatString: 0
+		lineageTag: e6c525f2-e7ee-4abe-a45f-6beeb61b0f04
+
+	column 'Seuil IFM'
+		dataType: double
+		formatString: 0.0
+		lineageTag: fb7b6511-4359-4373-a124-70ecb3aff3e5
+		summarizeBy: none
+		sourceColumn: Seuil IFM
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reco_printemps = m
+		mode: import
+		source =
+				let
+				    // Seuils IFM testés hors saison Météo des forêts (avant le 4 juin, après le 1er octobre) ; 11,2 = seuil recommandé
+				    Source = #table({"Seuil IFM"}, {{5}, {8}, {11.2}, {15}, {18}, {21.3}, {25}, {30}}),
+				    Types = Table.TransformColumnTypes(Source, {{"Seuil IFM", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

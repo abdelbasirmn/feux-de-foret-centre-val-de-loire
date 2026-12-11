@@ -81,6 +81,13 @@ table IFM_jour
 		formatString: 0.0
 		lineageTag: c3e6907a-13be-495f-ab80-58676e170ece
 
+	column 'Saison MdF' = IF(IFM_jour[Date] >= DATE(YEAR(IFM_jour[Date]), 6, 4) && IFM_jour[Date] <= DATE(YEAR(IFM_jour[Date]), 10, 1), "Pendant la saison Météo des forêts", "Hors saison (sans indice publié)")
+		dataType: string
+		lineageTag: ec14b8de-38d5-4678-b1f5-61cd1798e08d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	column Date
 		dataType: dateTime
 		formatString: Short Date

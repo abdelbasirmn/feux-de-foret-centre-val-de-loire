@@ -1,0 +1,47 @@
+table Scenarios_printemps
+	lineageTag: 09d815d5-670c-4967-98a1-607b0d69f666
+
+	column 'Ordre'
+		dataType: int64
+		lineageTag: 437d1c82-a375-40d9-9857-489b362ae31b
+		summarizeBy: none
+		sourceColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scénario'
+		dataType: string
+		lineageTag: a1069389-3ada-46c9-83b8-616ca2e760e6
+		summarizeBy: none
+		sourceColumn: Scénario
+		sortByColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Efficacité'
+		dataType: double
+		lineageTag: 6729a34f-4326-4672-83e6-7183a49b323c
+		summarizeBy: none
+		sourceColumn: Efficacité
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valeur ha (€)'
+		dataType: double
+		lineageTag: 94515a0e-ab20-4f5d-8a27-829597110e5b
+		summarizeBy: none
+		sourceColumn: Valeur ha (€)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Scenarios_printemps = m
+		mode: import
+		source =
+				let
+				    // Efficacité = hypothèse critique ; 22 700 €/ha = estimé (Cour des comptes 340,5 M€ / 15 000 ha/an) ; 5 000 €/ha = hypothèse prudente
+				    Source = #table({"Ordre", "Scénario", "Efficacité", "Valeur ha (€)"}, {{1, "Prudent : 10 % évités, 5 000 €/ha", 0.1, 5000}, {2, "Central : 25 % évités, 22 700 €/ha", 0.25, 22700}, {3, "Optimiste : 50 % évités, 22 700 €/ha", 0.5, 22700}}),
+				    Types = Table.TransformColumnTypes(Source, {{"Ordre", Int64.Type}, {"Scénario", type text}, {"Efficacité", type number}, {"Valeur ha (€)", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

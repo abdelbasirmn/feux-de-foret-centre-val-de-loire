@@ -1,0 +1,81 @@
+table Comparaison_Loiret
+	lineageTag: cba2de8e-fe1f-46cf-bbc1-ecc8a525ad8f
+
+	measure 'Écart du Loiret à la moyenne des 5 autres' = SUM(Comparaison_Loiret[Ecart])
+		formatString: +0 %;-0 %;0 %
+		lineageTag: c5b4678e-a25f-492d-8f47-23f8e2c6c64a
+
+	measure 'Valeur Loiret' = SUM(Comparaison_Loiret[Loiret])
+		formatString: 0.0
+		lineageTag: b1df271e-94c7-4105-94ed-ec1308a5b378
+
+	measure 'Moyenne des 5 autres départements' = SUM(Comparaison_Loiret[Moyenne_autres])
+		formatString: 0.0
+		lineageTag: faca7d88-6a92-4464-8bb0-a5c6b5d6518e
+
+	column Ordre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ceadd605-a753-48f1-b72b-6ba65a7fd1d6
+		summarizeBy: none
+		sourceColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicateur
+		dataType: string
+		lineageTag: 293bf881-9bf0-43ba-be2a-56bdb09c09b8
+		summarizeBy: none
+		sourceColumn: Indicateur
+		sortByColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loiret
+		dataType: double
+		isHidden
+		lineageTag: 81dc6329-5fd7-4f91-9a9e-472a5b905729
+		summarizeBy: none
+		sourceColumn: Loiret
+
+		annotation SummarizationSetBy = Automatic
+
+	column Moyenne_autres
+		dataType: double
+		isHidden
+		lineageTag: 4035356d-5a8b-4de3-bff8-a434eb010ed5
+		summarizeBy: none
+		sourceColumn: Moyenne_autres
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ecart
+		dataType: double
+		isHidden
+		lineageTag: 308b44e2-6d0e-4f95-8917-d55fffffe9cc
+		summarizeBy: none
+		sourceColumn: Ecart
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lecture
+		dataType: string
+		lineageTag: fe23df87-27e3-4a15-8639-8ea0ac5dfd72
+		summarizeBy: none
+		sourceColumn: Lecture
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Comparaison_Loiret = m
+		mode: import
+		source =
+				let
+				    // Calculé à partir de Comparaison_dep (mêmes sources) : écart = Loiret / moyenne simple des 5 autres départements CVL - 1
+				    Source = #table({"Ordre", "Indicateur", "Loiret", "Moyenne_autres", "Ecart", "Lecture"}, {{1, "Hectares brûlés pour 1 000 ha de forêt", 5.8, 3.16, 0.8354, "Plus de dégâts"}, {2, "Part des feux de plus de 10 ha (%)", 14.7, 8.38, 0.7542, "Plus de dégâts"}, {3, "Jours de danger élevé par an (IFM ≥ 21,3)", 29.4, 28.98, 0.0145, "Même météo"}, {4, "Dépenses du SDIS par habitant", 79.0, 85.2, -0.0728, "Moins de moyens"}, {5, "Pompiers pour 10 000 habitants", 35.1, 47.42, -0.2598, "Moins de moyens"}, {6, "Matériel incendie par ha de forêt", 5.1, 14.1, -0.6383, "Moins de moyens"}}),
+				    Types = Table.TransformColumnTypes(Source, {{"Ordre", Int64.Type}, {"Indicateur", type text}, {"Loiret", type number}, {"Moyenne_autres", type number}, {"Ecart", type number}, {"Lecture", type text}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

@@ -315,6 +315,20 @@ table Feux
 	measure 'Département affiché' = IF(ISFILTERED(Departements[Nom du département]), SELECTEDVALUE(Departements[Nom du département], "plusieurs départements"), "Loiret")
 		lineageTag: 1b316fc8-1754-4bae-b114-4025c2779d3b
 
+	column 'Saison MdF' = IF(Feux[Date] >= DATE(YEAR(Feux[Date]), 6, 4) && Feux[Date] <= DATE(YEAR(Feux[Date]), 10, 1), "Pendant la saison Météo des forêts", "Hors saison (sans indice publié)")
+		dataType: string
+		lineageTag: 812b9947-76df-408a-b110-c3c8baa8505f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type de jour' = IF(WEEKDAY(Feux[Date], 2) >= 6, "Week-end", "Semaine")
+		dataType: string
+		lineageTag: fd6cd844-d78c-4138-8bbf-32b96df94982
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	column Année
 		dataType: int64
 		formatString: 0
@@ -458,6 +472,13 @@ table Feux
 	column Feu = Feux[Nom de la commune] & " · " & FORMAT(Feux[Date], "dd/mm/yyyy") & " · n° " & Feux[Numéro]
 		dataType: string
 		lineageTag: b793232b-e3e1-47c5-8618-e30618e71bd9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zone été' = RELATED(Communes[Zone été])
+		dataType: string
+		lineageTag: b4a831e3-6147-4ced-9010-a16d0ba4098a
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic

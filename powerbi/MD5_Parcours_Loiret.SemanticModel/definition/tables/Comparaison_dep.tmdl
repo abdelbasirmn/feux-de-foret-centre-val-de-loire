@@ -143,6 +143,32 @@ table Comparaison_dep
 
 		annotation SummarizationSetBy = Automatic
 
+	measure '% des feux hors saison Météo des forêts' = SUM(Comparaison_dep[pct_feux_hs])
+		formatString: 0 %
+		lineageTag: aa6c2c2c-b2d1-450d-9fe0-a04d5852b92b
+
+	measure '% des hectares brûlés hors saison Météo des forêts' = SUM(Comparaison_dep[pct_ha_hs])
+		formatString: 0 %
+		lineageTag: 12feb54c-c70b-45bb-8ddf-116eaf13c328
+
+	column pct_feux_hs
+		dataType: double
+		isHidden
+		lineageTag: cbe7467a-a5a5-45b0-b761-c8acb9bb6c89
+		summarizeBy: none
+		sourceColumn: pct_feux_hs
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_ha_hs
+		dataType: double
+		isHidden
+		lineageTag: 3ec1fa99-26bc-485f-9f69-4c6c8855874c
+		summarizeBy: none
+		sourceColumn: pct_ha_hs
+
+		annotation SummarizationSetBy = Automatic
+
 	column pct_feux_alerte
 		dataType: double
 		isHidden
@@ -202,8 +228,8 @@ table Comparaison_dep
 		source =
 				let
 				    // BDIFF CVL 2006-2025 (export Thanael) ; forêt : Observatoire biodiversité CVL 2025 ; IFM Copernicus 2006-2025 par département ; moyens : DGSCGC statistiques SDIS éd. 2023 (données 2022)
-				    Source = #table({"Territoire", "Latitude", "Longitude", "saisons", "feux", "ha", "ha_1000", "p10", "j213", "j38", "pct_feux_alerte", "pct_ha_alerte", "pct_alertes_sans_feu", "pomp_hab", "eur_hab", "mat_ha"}, {{"Cher", 47.0657, 2.4923, 13, 82, 314.8, 1.7, 0.073, 22.9, 1.9, 0.488, 0.636, 0.88, 52.0, 90.0, 10.8}, {"Eure-et-Loir", 48.3883, 1.3698, 12, 119, 479.0, 5.6, 0.118, 26.4, 3.0, 0.479, 0.707, 0.879, 43.5, 88.0, 22.2}, {"Indre", 46.7782, 1.5766, 10, 49, 336.3, 2.3, 0.122, 29.8, 3.3, 0.673, 0.491, 0.937, 52.8, 80.0, 9.0}, {"Indre-et-Loire", 47.2583, 0.691, 9, 82, 427.8, 2.5, 0.049, 32.1, 3.7, 0.463, 0.226, 0.908, 36.8, 76.0, 20.8}, {"Loir-et-Cher", 47.6169, 1.4289, 13, 388, 889.3, 3.7, 0.057, 33.7, 4.6, 0.461, 0.765, 0.767, 52.0, 92.0, 7.7}, {"Loiret", 47.9125, 2.3443, 15, 163, 1229.2, 5.8, 0.147, 29.4, 3.6, 0.601, 0.85, 0.846, 35.1, 79.0, 5.1}}),
-				    Types = Table.TransformColumnTypes(Source, {{"Territoire", type text}, {"Latitude", type number}, {"Longitude", type number}, {"saisons", type number}, {"feux", type number}, {"ha", type number}, {"ha_1000", type number}, {"p10", type number}, {"j213", type number}, {"j38", type number}, {"pct_feux_alerte", type number}, {"pct_ha_alerte", type number}, {"pct_alertes_sans_feu", type number}, {"pomp_hab", type number}, {"eur_hab", type number}, {"mat_ha", type number}})
+				    Source = #table({"Territoire", "Latitude", "Longitude", "saisons", "feux", "ha", "ha_1000", "p10", "j213", "j38", "pct_feux_alerte", "pct_ha_alerte", "pct_alertes_sans_feu", "pomp_hab", "eur_hab", "mat_ha", "pct_feux_hs", "pct_ha_hs"}, {{"Cher", 47.0657, 2.4923, 13, 82, 314.8, 1.7, 0.073, 22.9, 1.9, 0.488, 0.636, 0.88, 52.0, 90.0, 10.8, 0.22, 0.116}, {"Eure-et-Loir", 48.3883, 1.3698, 12, 119, 479.0, 5.6, 0.118, 26.4, 3.0, 0.479, 0.707, 0.879, 43.5, 88.0, 22.2, 0.345, 0.034}, {"Indre", 46.7782, 1.5766, 10, 49, 336.3, 2.3, 0.122, 29.8, 3.3, 0.673, 0.491, 0.937, 52.8, 80.0, 9.0, 0.245, 0.52}, {"Indre-et-Loire", 47.2583, 0.691, 9, 82, 427.8, 2.5, 0.049, 32.1, 3.7, 0.463, 0.226, 0.908, 36.8, 76.0, 20.8, 0.463, 0.709}, {"Loir-et-Cher", 47.6169, 1.4289, 13, 388, 889.3, 3.7, 0.057, 33.7, 4.6, 0.461, 0.765, 0.767, 52.0, 92.0, 7.7, 0.379, 0.149}, {"Loiret", 47.9125, 2.3443, 15, 163, 1229.2, 5.8, 0.147, 29.4, 3.6, 0.601, 0.85, 0.846, 35.1, 79.0, 5.1, 0.252, 0.119}}),
+				    Types = Table.TransformColumnTypes(Source, {{"Territoire", type text}, {"Latitude", type number}, {"Longitude", type number}, {"saisons", type number}, {"feux", type number}, {"ha", type number}, {"ha_1000", type number}, {"p10", type number}, {"j213", type number}, {"j38", type number}, {"pct_feux_alerte", type number}, {"pct_ha_alerte", type number}, {"pct_alertes_sans_feu", type number}, {"pomp_hab", type number}, {"eur_hab", type number}, {"mat_ha", type number}, {"pct_feux_hs", type number}, {"pct_ha_hs", type number}})
 				in
 				    Types
 

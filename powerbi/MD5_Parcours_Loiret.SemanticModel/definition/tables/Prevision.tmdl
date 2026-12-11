@@ -1,0 +1,23 @@
+table Prevision
+	lineageTag: cc66de1e-77d3-42c5-8409-8d9f78b54720
+
+	column 'Année prévue'
+		dataType: int64
+		formatString: 0
+		lineageTag: b3013855-19f1-4372-b6a8-a4fc96559b2f
+		summarizeBy: none
+		sourceColumn: Année prévue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Prevision = m
+		mode: import
+		source =
+				let
+				    // Années futures, sans lien avec les autres tables : prévision = moyenne des 15 saisons rejouées
+				    Source = #table({"Année prévue"}, {{2027}, {2028}, {2029}}),
+				    Types = Table.TransformColumnTypes(Source, {{"Année prévue", Int64.Type}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

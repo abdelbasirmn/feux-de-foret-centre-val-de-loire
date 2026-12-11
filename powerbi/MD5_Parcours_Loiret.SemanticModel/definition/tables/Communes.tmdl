@@ -43,6 +43,28 @@ table Communes
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Forêt (ha)' = VAR c = SWITCH(Communes[Code INSEE], "45192", "45191", "45267", "45051", Communes[Code INSEE]) RETURN LOOKUPVALUE(Foret_communes[Forêt (ha)], Foret_communes[Code INSEE], c)
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 56e24ac6-abb3-436e-89ee-a57237c5a8c6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zone été' = IF(Communes[Forêt (ha)] >= 500, "Commune ≥ 500 ha de forêt", "Autre commune")
+		dataType: string
+		lineageTag: 4d931afc-805b-4264-a69e-84a429cb523b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classe de forêt' = VAR f = Communes[Forêt (ha)] RETURN SWITCH(TRUE(), f >= 2000, "5 · 2 000 ha et plus (31 communes)", f >= 1000, "4 · 1 000 à 2 000 ha (41)", f >= 500, "3 · 500 à 1 000 ha (49)", f >= 100, "2 · 100 à 500 ha (102)", "1 · moins de 100 ha (102)")
+		dataType: string
+		lineageTag: 63b6a18c-3c45-4339-b3cb-c9e3646fae56
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Communes = m
 		mode: import
 		source =
