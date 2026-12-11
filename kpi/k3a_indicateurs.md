@@ -3,7 +3,7 @@
 **Ticket associé :** #10
 **Date :** 10/12/2026
 **Périmètre :** hors saison Météo des forêts (patrouille de printemps)
-**Sources :** `gold_ifm_jour_loiret.csv`, `gold_feux_diagnostic_enrichi.csv`, `gold_communes_vulnerabilite.csv`
+**Sources :** `gold_ifm_jour_loiret.csv`, `gold_feux_diagnostic_enrichi.csv`, `gold_communes_vulnerabilite.csv`, `Les statistiques des services d'incendies et de secours- édition 2023`
 
 Ce document recense les indicateurs mobilisables pour la recommandation *« avant l'été »* : une patrouille déclenchée hors saison Météo des forêts, quand l'IFM atteint *11,2*.
 
@@ -31,7 +31,7 @@ Le seuil *11,2* n'est pas choisi pour sa couverture maximale (*94,5 %* des feux 
 | *Gain prudent* | *5,4* × *10 %* × *5 000 €* | *2 700 €/an* — sous le coût |  |
 | *Gain central* | *5,4* × *25 %* × *22 700 €* | ≈ *30 600 €/an* (*5 €* pour *1 €*) |  |
 | *Point mort* | Part d'hectares à éviter pour rentrer dans ses frais | *4,8 %* |  |
-| *Part du budget du SDIS* | *5 860 €* / *55 M€* × *100* | *0,01 %* | échanges, sommaire |
+| *Part du budget du SDIS* | *5 860 €* / *55 M€* × *100* | *0,01 %* ||
 
 Deux lectures à ne pas séparer : le cas prudent n'est **pas rentable seul** (*2 700 €* pour *5 860 €* dépensés), le cas central l'est largement. Le point mort de *4,8 %* est plus exigeant que celui de l'été (*1,4 %*), parce qu'il y a peu d'hectares à sauver hors saison.
 
@@ -39,7 +39,7 @@ Deux lectures à ne pas séparer : le cas prudent n'est **pas rentable seul** (*
 
 | Indicateur | Calcul | Valeur de référence | Source |
 |---|---|---|---|
-| *Efficacité de la patrouille* | Hectares évités / hectares couverts × *100* | *10 %*, *25 %* ou *50 %* — hypothèse critique | échanges, 14h15 |
+| *Efficacité de la patrouille* | Hectares évités / hectares couverts × *100* | *10 %*, *25 %* ou *50 %* — hypothèse critique |  |
 | *Part des feux de cause inconnue* | Feux sans cause identifiée / total × *100* | *84 %* aujourd'hui |  |
 | *Nombre de feux observés tôt* | Feux détectés par la patrouille avant extension | À mesurer en saison | — |
 | *Disponibilité des volontaires au printemps* | Effectif disponible / effectif total | À obtenir du SDIS | — |
@@ -115,7 +115,6 @@ Les fiches CAPER de ces quatre KPI suivent la même structure que celles du K3 :
 
 ## 6. Limites générales
 
-- **Les coûts sont des hypothèses**, explicitement marquées comme telles dans le fil : *300 €* par jour et par équipe.
 - **L'efficacité de la patrouille (*10*, *25*, *50 %*) est l'hypothèse la plus fragile** de tout le plan, et elle ne se déduit d'aucune donnée.
 - Les gains sont des **dépenses évitées**, pas des recettes : ils ne rentrent pas dans la caisse du SDIS.
-- Le cas prudent est **non rentable seul** : la recommandation avant l'été ne se défend pas sur ce scénario.
+
