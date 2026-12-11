@@ -1,9 +1,9 @@
 # K3a - Indicateurs de la période avant l'été
 
-**Ticket associé :** #11
+**Ticket associé :** #10
 **Date :** 10/12/2026
 **Périmètre :** hors saison Météo des forêts (patrouille de printemps)
-**Sources :** `gold_ifm_jour_loiret.csv`, `gold_feux_diagnostic_enrichi.csv`, `gold_communes_vulnerabilite.csv`, échanges du 10/12/2026
+**Sources :** `gold_ifm_jour_loiret.csv`, `gold_feux_diagnostic_enrichi.csv`, `gold_communes_vulnerabilite.csv`
 
 Ce document recense les indicateurs mobilisables pour la recommandation *« avant l'été »* : une patrouille déclenchée hors saison Météo des forêts, quand l'IFM atteint *11,2*.
 
