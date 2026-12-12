@@ -1,0 +1,148 @@
+table Plan
+	lineageTag: 838bf428-e442-4ad4-9f2f-c0fbbf787943
+
+	measure 'Feux par saison 2006-2015' = DIVIDE(CALCULATE(COUNTROWS(Feux), Feux[Année] >= 2006, Feux[Année] <= 2015, REMOVEFILTERS(Calendrier)), CALCULATE(DISTINCTCOUNT(IFM_jour[Année]), IFM_jour[Couverture BDIFF confirmée] = TRUE(), IFM_jour[Année] >= 2006, IFM_jour[Année] <= 2015, REMOVEFILTERS(Calendrier)))
+		formatString: 0.0
+		lineageTag: 3b88201a-856d-487a-b105-91555b9eef04
+
+	measure 'Feux par saison 2016-2025' = DIVIDE(CALCULATE(COUNTROWS(Feux), Feux[Année] >= 2016, Feux[Année] <= 2025, REMOVEFILTERS(Calendrier)), CALCULATE(DISTINCTCOUNT(IFM_jour[Année]), IFM_jour[Couverture BDIFF confirmée] = TRUE(), IFM_jour[Année] >= 2016, IFM_jour[Année] <= 2025, REMOVEFILTERS(Calendrier)))
+		formatString: 0.0
+		lineageTag: 612dac9d-a8ee-4605-8570-e28cfb2c775d
+
+	measure 'Hectares par saison 2006-2015' = DIVIDE(CALCULATE(SUM(Feux[Surface (ha)]), Feux[Année] >= 2006, Feux[Année] <= 2015, REMOVEFILTERS(Calendrier)), CALCULATE(DISTINCTCOUNT(IFM_jour[Année]), IFM_jour[Couverture BDIFF confirmée] = TRUE(), IFM_jour[Année] >= 2006, IFM_jour[Année] <= 2015, REMOVEFILTERS(Calendrier)))
+		formatString: 0.0
+		lineageTag: d3f463ab-759b-4fd7-a0dd-51a2a90c9fcf
+
+	measure 'Hectares par saison 2016-2025' = DIVIDE(CALCULATE(SUM(Feux[Surface (ha)]), Feux[Année] >= 2016, Feux[Année] <= 2025, REMOVEFILTERS(Calendrier)), CALCULATE(DISTINCTCOUNT(IFM_jour[Année]), IFM_jour[Couverture BDIFF confirmée] = TRUE(), IFM_jour[Année] >= 2016, IFM_jour[Année] <= 2025, REMOVEFILTERS(Calendrier)))
+		formatString: 0.0
+		lineageTag: df681841-dd5e-4b9e-80a5-ed92043109cc
+
+	measure 'Ha par saison pour 10 000 ha de forêt · avant ou après l été' = SUMX(Comparaison_dep, DIVIDE(Comparaison_dep[ha_1000] * 10 * Comparaison_dep[pct_ha_hs], Comparaison_dep[saisons]))
+		formatString: 0.0
+		lineageTag: cf2ddee6-f709-4e93-ace4-31d3ee0380d8
+
+	measure 'Ha par saison pour 10 000 ha de forêt · pendant l été' = SUMX(Comparaison_dep, DIVIDE(Comparaison_dep[ha_1000] * 10 * (1 - Comparaison_dep[pct_ha_hs]), Comparaison_dep[saisons]))
+		formatString: 0.0
+		lineageTag: d9b9d85b-9d44-459e-959f-763ec7573205
+
+	measure 'Jours de sortie 2025 · niveau 2 seul' = CALCULATE(COUNTROWS(IFM_jour), IFM_jour[Année] = 2025, IFM_jour[Niveau Météo des forêts J1] >= 2, REMOVEFILTERS(Calendrier)) + 0
+		formatString: 0
+		lineageTag: 7791379c-1964-4318-a675-88a406402c89
+
+	measure 'Jours de sortie 2025 · niveau 2 + IFM 21,3' = CALCULATE(COUNTROWS(IFM_jour), IFM_jour[Année] = 2025, IFM_jour[Niveau Météo des forêts J1] >= 2, REMOVEFILTERS(Calendrier), IFM_jour[IFM moyen] >= 21.3) + 0
+		formatString: 0
+		lineageTag: 8647d012-8e2f-4d44-b345-b93775c83301
+
+	measure 'Feux 2025 couverts · niveau 2 seul' = CALCULATE(SUM(IFM_jour[Nombre de feux]), IFM_jour[Année] = 2025, IFM_jour[Niveau Météo des forêts J1] >= 2, REMOVEFILTERS(Calendrier)) + 0
+		formatString: 0
+		lineageTag: ee35d0da-346a-42ec-b14c-723e17ec39db
+
+	measure 'Feux 2025 couverts · niveau 2 + IFM 21,3' = CALCULATE(SUM(IFM_jour[Nombre de feux]), IFM_jour[Année] = 2025, IFM_jour[Niveau Météo des forêts J1] >= 2, REMOVEFILTERS(Calendrier), IFM_jour[IFM moyen] >= 21.3) + 0
+		formatString: 0
+		lineageTag: 4b5a8113-751f-4609-9ba5-cbe3f138b13a
+
+	measure 'Coût 2025 · niveau 2 seul (€)' = [Jours de sortie 2025 · niveau 2 seul] * 2 * 300
+		formatString: #,0 €
+		lineageTag: 7cef65f4-9f0c-4380-b72e-3820d5da4dcc
+
+	measure 'Coût 2025 · niveau 2 + IFM 21,3 (€)' = [Jours de sortie 2025 · niveau 2 + IFM 21,3] * 2 * 300
+		formatString: #,0 €
+		lineageTag: c6024c5f-0d9e-4087-b0aa-c030c4ca7f41
+
+	measure 'Coût total par an (€)' = [Coût par an (€)] + [Coût par an (été, €)]
+		formatString: #,0 €
+		lineageTag: 7260a99b-bae8-42ea-b310-3c29e0b6ce0f
+
+	measure 'Hectares anticipés par an (plan)' = [Hectares anticipés par an] + [Hectares anticipés par an (été)]
+		formatString: 0.0
+		lineageTag: 88b6fa11-0ba1-4a5f-b3da-b3f1896c3609
+
+	measure 'Gain total par an (€)' = [Hectares anticipés par an (plan)] * SELECTEDVALUE(Scenarios_printemps[Efficacité], 0.25) * SELECTEDVALUE(Scenarios_printemps[Valeur ha (€)], 22700)
+		formatString: #,0 €
+		lineageTag: 85aff275-9699-4071-8299-9a16204ea88e
+
+	measure 'Bilan total par an (€)' = [Gain total par an (€)] - [Coût total par an (€)]
+		formatString: #,0 €
+		lineageTag: 0cbd6211-5248-4598-b857-c87909152815
+
+	measure 'Point mort du plan : % des hectares à éviter' = DIVIDE([Coût total par an (€)], [Hectares anticipés par an (plan)] * 22700)
+		formatString: 0.0 %
+		lineageTag: ee6b1669-35b8-4e80-9920-b29452390da0
+
+	measure 'Part du budget SDIS 2022 (plan)' = DIVIDE([Coût total par an (€)], 55000000)
+		formatString: 0.000 %
+		lineageTag: 7c12945f-c7d2-4900-a6de-f1a4b4cdff24
+
+	measure 'Feux non anticipés aujourd hui (plan)' = CALCULATE(COUNTROWS(Feux), REMOVEFILTERS(Feux[Saison MdF])) + 0
+		formatString: 0
+		lineageTag: 66ab4ca4-2743-43af-9808-5e2906e32d96
+
+	measure 'Feux non anticipés avec le plan' = [Feux non anticipés aujourd hui (plan)] - [Feux anticipés par la reco] - [Feux anticipés par la reco (été)]
+		formatString: 0
+		lineageTag: 49db2bc5-7c02-4e46-a299-7b0e1a4bbf65
+
+	measure 'Hectares non anticipés aujourd hui (plan)' = CALCULATE(SUM(Feux[Surface (ha)]), REMOVEFILTERS(Feux[Saison MdF])) + 0
+		formatString: #,0
+		lineageTag: 7132991b-17e6-4619-8fe2-e7f6a2537aaa
+
+	measure 'Hectares non anticipés avec le plan' = [Hectares non anticipés aujourd hui (plan)] - [Hectares anticipés par la reco] - [Hectares anticipés par la reco (été)]
+		formatString: #,0
+		lineageTag: 23c4efc9-64e3-4545-8992-13f40f60ce9d
+
+	measure 'Jours de sortie par mois · avant l été' = DIVIDE([Jours de vigilance], CALCULATE([Saisons couvertes], REMOVEFILTERS(Calendrier)))
+		formatString: 0.0
+		lineageTag: ef41e2db-5b5e-457b-9775-157d73a60f07
+
+	measure 'Jours de sortie par mois · été' = DIVIDE([Jours d alerte (été)], CALCULATE([Saisons couvertes (été)], REMOVEFILTERS(Calendrier)))
+		formatString: 0.0
+		lineageTag: 89673e6a-417d-4bfe-8b17-7febadc17b7e
+
+	measure 'Gain par saison (plan, €)' = IF([Saisons couvertes] > 0, ([Hectares anticipés par la reco] + [Hectares anticipés par la reco (été)]) * SELECTEDVALUE(Scenarios_printemps[Efficacité], 0.25) * SELECTEDVALUE(Scenarios_printemps[Valeur ha (€)], 22700))
+		formatString: #,0 €
+		lineageTag: afe22290-71f1-4844-b05e-008124acdc26
+
+	measure 'Coût par saison (plan, €)' = IF([Saisons couvertes] > 0, [Jours de vigilance] * [Coût patrouille par jour (€)] + [Jours d alerte (été)] * [Équipes par jour (été)] * [Coût équipe par jour (été, €)])
+		formatString: #,0 €
+		lineageTag: 456ed8fc-076c-4594-a938-123a78422a11
+
+	measure 'Bilan de la saison (plan, €)' = [Gain par saison (plan, €)] - [Coût par saison (plan, €)]
+		formatString: #,0 €
+		lineageTag: bd4ced4c-3e14-4d34-9ec2-cd364e2deb31
+
+	measure 'Gain cumulé prévu (plan, €)' = IF(HASONEVALUE(Prevision[Année prévue]), [Gain total par an (€)] * (SELECTEDVALUE(Prevision[Année prévue]) - 2026))
+		formatString: #,0 €
+		lineageTag: f23af1d0-7db6-4073-b4c6-69432c9d588b
+
+	measure 'Coût cumulé prévu (plan, €)' = IF(HASONEVALUE(Prevision[Année prévue]), [Coût total par an (€)] * (SELECTEDVALUE(Prevision[Année prévue]) - 2026))
+		formatString: #,0 €
+		lineageTag: b3aa97fb-76aa-47e1-a43f-44f75013275e
+
+	measure 'Bilan cumulé prévu (plan, €)' = [Gain cumulé prévu (plan, €)] - [Coût cumulé prévu (plan, €)]
+		formatString: #,0 €
+		lineageTag: 2954a128-076a-44f9-b05f-f648717dce60
+
+	measure 'Hectares brûlés (forêts)' = SUM(Feux[Surface (ha)])
+		formatString: #,0
+		lineageTag: e485fa75-1d88-4d8f-9304-f474117160eb
+
+	column Ligne
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 820a1d9f-7b30-45be-9ec8-c850997ba7c4
+		summarizeBy: none
+		sourceColumn: Ligne
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Plan = m
+		mode: import
+		source =
+				let
+				    // Table support des mesures du plan annuel (Ange + Thanael) et des pages unifiées
+				    Source = #table({"Ligne"}, {{1}}),
+				    Types = Table.TransformColumnTypes(Source, {{"Ligne", Int64.Type}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table

@@ -6,11 +6,11 @@ relationship 6b0f5c41-d403-5288-b55b-7edbe16e2491
 	fromColumn: Feux.Date
 	toColumn: Calendrier.Date
 
-relationship 7723bc1e-11b0-4c87-9e9a-d778eef0a00e
-	fromColumn: Risque_jour.Date
-	toColumn: Calendrier.Date
-
 relationship f39b68e0-fb1b-4d7e-bdbb-2964ac06d57c
 	fromColumn: IFM_jour.Date
 	toColumn: Calendrier.Date
+
+relationship df6d9fa8-49d5-4da6-8502-05221a9e4670
+	fromColumn: Feux.'Code INSEE'
+	toColumn: Communes.'Code INSEE'
 

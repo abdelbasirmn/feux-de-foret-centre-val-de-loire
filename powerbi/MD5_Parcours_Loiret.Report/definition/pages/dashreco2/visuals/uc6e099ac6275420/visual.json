@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "uc6e099ac6275420",
+  "position": {
+    "x": 20,
+    "y": 5,
+    "z": 17000,
+    "height": 70,
+    "width": 1460,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Reco 2 · l'été, au niveau 2 Météo des forêts confirmé par un IFM ≥ 21,3 : 2 équipes prépositionnées dans les 121 communes de 500 ha de forêt ou plus",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

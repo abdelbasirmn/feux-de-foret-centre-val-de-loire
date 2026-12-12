@@ -1,0 +1,179 @@
+table Reco_ete
+	lineageTag: b7755aac-06d1-49cf-8f28-bf48a9873c16
+
+	measure 'Seuil choisi (été)' = SELECTEDVALUE(Reco_ete[Seuil IFM été], 21.3)
+		formatString: 0.0
+		lineageTag: b8b82838-9217-4d70-9a39-167b3ab8eb0e
+
+	measure 'Équipes par jour (été)' = 2
+		formatString: 0
+		lineageTag: 8326d359-d9df-4cd9-bebe-4f4e99013bdf
+
+	measure 'Coût équipe par jour (été, €)' = 300
+		formatString: #,0 €
+		lineageTag: e8410ae7-c3b2-49d4-8baf-b19de1e48d3c
+
+	measure 'Saisons couvertes (été)' = CALCULATE(DISTINCTCOUNT(IFM_jour[Année]), IFM_jour[Couverture BDIFF confirmée] = TRUE())
+		formatString: 0
+		lineageTag: 177d7498-c680-48be-874c-661dc8365100
+
+	measure 'Feux en saison (été)' = CALCULATE(COUNTROWS(Feux), Feux[Saison MdF] = "Pendant la saison Météo des forêts") + 0
+		formatString: 0
+		lineageTag: e3e5d22f-dc8a-4268-b700-9b032668f59a
+
+	measure 'Hectares en saison (été)' = CALCULATE(SUM(Feux[Surface (ha)]), Feux[Saison MdF] = "Pendant la saison Météo des forêts") + 0
+		formatString: #,0
+		lineageTag: 7b65ca3d-b722-44c4-8b89-92b12f945fcb
+
+	measure '% des feux en saison (été)' = DIVIDE([Feux en saison (été)], CALCULATE(COUNTROWS(Feux), REMOVEFILTERS(Feux[Saison MdF])))
+		formatString: 0 %
+		lineageTag: 081bcea1-c7c2-48c7-bbfe-fe0101227e95
+
+	measure '% des hectares en saison (été)' = DIVIDE([Hectares en saison (été)], CALCULATE(SUM(Feux[Surface (ha)]), REMOVEFILTERS(Feux[Saison MdF])))
+		formatString: 0 %
+		lineageTag: 2a5f7cf8-6ea7-46b6-bb65-705ec9f69879
+
+	measure 'Feux anticipés par la reco (été)' = VAR s = [Seuil choisi (été)] RETURN CALCULATE(COUNTROWS(Feux), Feux[Saison MdF] = "Pendant la saison Météo des forêts", Feux[IFM du jour] >= s, Feux[Zone été] = "Commune ≥ 500 ha de forêt") + 0
+		formatString: 0
+		lineageTag: 7cbb88b2-c7bc-444a-a447-9949c32d3652
+
+	measure 'Hectares anticipés par la reco (été)' = VAR s = [Seuil choisi (été)] RETURN CALCULATE(SUM(Feux[Surface (ha)]), Feux[Saison MdF] = "Pendant la saison Météo des forêts", Feux[IFM du jour] >= s, Feux[Zone été] = "Commune ≥ 500 ha de forêt") + 0
+		formatString: #,0
+		lineageTag: ceda20b5-9b37-4e02-9495-b5171bbbb32b
+
+	measure 'Feux non anticipés aujourd hui (été)' = [Feux en saison (été)]
+		formatString: 0
+		lineageTag: 1a48e35d-b5c1-41ee-93fd-07d34adb82cc
+
+	measure 'Feux non anticipés avec la reco (été)' = [Feux en saison (été)] - [Feux anticipés par la reco (été)]
+		formatString: 0
+		lineageTag: 9db9fbe1-7570-45b8-a104-dbeedefc6a29
+
+	measure '% feux non anticipés aujourd hui (été)' = DIVIDE([Feux non anticipés aujourd hui (été)], [Feux en saison (été)])
+		formatString: 0 %
+		lineageTag: c4023cf3-a98e-4b15-bcec-3604567a4a48
+
+	measure '% feux non anticipés avec la reco (été)' = DIVIDE([Feux non anticipés avec la reco (été)], [Feux en saison (été)])
+		formatString: 0 %
+		lineageTag: 280784c1-53ea-4e38-afa7-3249daea40a3
+
+	measure 'Hectares non anticipés aujourd hui (été)' = [Hectares en saison (été)]
+		formatString: #,0
+		lineageTag: 7afc5fdd-48f9-406b-8bd1-74bb8a3f9006
+
+	measure 'Hectares non anticipés avec la reco (été)' = [Hectares en saison (été)] - [Hectares anticipés par la reco (été)]
+		formatString: #,0
+		lineageTag: 3ee1cdcc-0e1a-40ba-bbad-fb3758882e4b
+
+	measure 'Jours d alerte (été)' = VAR s = [Seuil choisi (été)] RETURN CALCULATE(COUNTROWS(IFM_jour), IFM_jour[Saison MdF] = "Pendant la saison Météo des forêts", IFM_jour[Couverture BDIFF confirmée] = TRUE(), IFM_jour[IFM moyen] >= s) + 0
+		formatString: 0
+		lineageTag: 2d2b869a-8ca2-43ca-94fd-4232a25d962f
+
+	measure 'Jours d alerte par an (été)' = DIVIDE([Jours d alerte (été)], [Saisons couvertes (été)])
+		formatString: 0.0
+		lineageTag: 09a3c1ce-050f-4d0d-8cf8-61e8ce030456
+
+	measure 'Jours d alerte aujourd hui (été)' = 0
+		formatString: 0
+		lineageTag: 1826ba2d-7cad-40b5-91a2-ad2670eba73d
+
+	measure '% jours d alerte sans feu (été)' = VAR s = [Seuil choisi (été)] RETURN 1 - DIVIDE(CALCULATE(COUNTROWS(IFM_jour), IFM_jour[Saison MdF] = "Pendant la saison Météo des forêts", IFM_jour[Couverture BDIFF confirmée] = TRUE(), IFM_jour[IFM moyen] >= s, IFM_jour[Jour avec feu] = TRUE()), [Jours d alerte (été)])
+		formatString: 0 %
+		lineageTag: a1d31ff9-e5ee-4834-b177-69a0fa6f2f87
+
+	measure '% feux en saison couverts (été)' = DIVIDE([Feux anticipés par la reco (été)], [Feux en saison (été)])
+		formatString: 0 %
+		lineageTag: 97aa849e-439c-43eb-80ce-9e82c5a9c8e0
+
+	measure 'Coût par an (été, €)' = [Jours d alerte par an (été)] * [Équipes par jour (été)] * [Coût équipe par jour (été, €)]
+		formatString: #,0 €
+		lineageTag: d8b762ca-447b-422d-a068-7a6e08d3a1d2
+
+	measure 'Coût aujourd hui (été, €)' = 0
+		formatString: #,0 €
+		lineageTag: 1710f0dd-8c33-49e2-83a3-a6a523d4c8cc
+
+	measure 'Hectares anticipés par an (été)' = DIVIDE([Hectares anticipés par la reco (été)], [Saisons couvertes (été)])
+		formatString: 0.0
+		lineageTag: 1286b197-bd12-459d-9e94-df3eda348688
+
+	measure 'Gain par an (été, €)' = [Hectares anticipés par an (été)] * SELECTEDVALUE(Scenarios_ete[Efficacité], 0.25) * SELECTEDVALUE(Scenarios_ete[Valeur ha (€)], 22700)
+		formatString: #,0 €
+		lineageTag: 001eb91d-13cf-40e1-a10b-02de731279b4
+
+	measure 'Bilan par an (été, €)' = [Gain par an (été, €)] - [Coût par an (été, €)]
+		formatString: #,0 €
+		lineageTag: ed089af6-d538-47d8-8641-038434cfb697
+
+	measure 'Point mort : % des hectares à éviter (été)' = DIVIDE([Coût par an (été, €)], [Hectares anticipés par an (été)] * 22700)
+		formatString: 0.0 %
+		lineageTag: ecc5c182-8b81-44d6-9c05-0325a2446029
+
+	measure 'Point mort prudent : % des hectares à éviter (été)' = DIVIDE([Coût par an (été, €)], [Hectares anticipés par an (été)] * 5000)
+		formatString: 0.0 %
+		lineageTag: 1cda1ad1-9f66-41fc-adcd-11b2cb3c87ef
+
+	measure 'Part du budget SDIS 2022 (été)' = DIVIDE([Coût par an (été, €)], 55000000)
+		formatString: 0.000 %
+		lineageTag: ac09adce-ad8b-4d51-b8c9-32bf30f309a7
+
+	measure 'Hectares évités par saison (été)' = IF([Saisons couvertes (été)] > 0, [Hectares anticipés par la reco (été)] * SELECTEDVALUE(Scenarios_ete[Efficacité], 0.25))
+		formatString: 0.0
+		lineageTag: 595b709d-1ef2-498c-b024-274de7cab5c9
+
+	measure 'Gain par saison (été, €)' = IF([Saisons couvertes (été)] > 0, [Hectares anticipés par la reco (été)] * SELECTEDVALUE(Scenarios_ete[Efficacité], 0.25) * SELECTEDVALUE(Scenarios_ete[Valeur ha (€)], 22700))
+		formatString: #,0 €
+		lineageTag: becff1fa-39ef-41c9-95fb-e76e71ea5a0f
+
+	measure 'Coût par saison (été, €)' = IF([Saisons couvertes (été)] > 0, [Jours d alerte (été)] * [Équipes par jour (été)] * [Coût équipe par jour (été, €)])
+		formatString: #,0 €
+		lineageTag: 15892df7-56a1-4fd3-ae11-15ab7784085b
+
+	measure 'Bilan sur 15 saisons (été, €)' = [Hectares anticipés par la reco (été)] * SELECTEDVALUE(Scenarios_ete[Efficacité], 0.25) * SELECTEDVALUE(Scenarios_ete[Valeur ha (€)], 22700) - [Jours d alerte (été)] * [Équipes par jour (été)] * [Coût équipe par jour (été, €)]
+		formatString: #,0 €
+		lineageTag: 2a2ac1f3-15d9-4c0c-866f-0eec5cb36793
+
+	measure 'Bilan de la saison (été, €)' = [Gain par saison (été, €)] - [Coût par saison (été, €)]
+		formatString: #,0 €
+		lineageTag: 1012660a-d42c-4f0e-8c4c-4ea7af2e7e9e
+
+	measure 'Gain cumulé prévu (été, €)' = IF(HASONEVALUE(Prevision[Année prévue]), [Gain par an (été, €)] * (SELECTEDVALUE(Prevision[Année prévue]) - 2026))
+		formatString: #,0 €
+		lineageTag: cc2ee4db-9b80-4cfe-ae9b-39e98ace287c
+
+	measure 'Coût cumulé prévu (été, €)' = IF(HASONEVALUE(Prevision[Année prévue]), [Coût par an (été, €)] * (SELECTEDVALUE(Prevision[Année prévue]) - 2026))
+		formatString: #,0 €
+		lineageTag: 241ff4b7-d202-4207-887f-4a4d082559a7
+
+	measure 'Bilan cumulé prévu (été, €)' = [Gain cumulé prévu (été, €)] - [Coût cumulé prévu (été, €)]
+		formatString: #,0 €
+		lineageTag: 4bb97149-2563-4437-8faa-c462ea839647
+
+	measure 'Hectares en saison (carte, été)' = CALCULATE(SUM(Feux[Surface (ha)]), Feux[Saison MdF] = "Pendant la saison Météo des forêts")
+		formatString: 0.0
+		lineageTag: cc9d817d-40cc-46a6-bb39-0090803e6c94
+
+	measure 'Feux en saison (carte, été)' = CALCULATE(COUNTROWS(Feux), Feux[Saison MdF] = "Pendant la saison Météo des forêts")
+		formatString: 0
+		lineageTag: 7240001d-d094-454d-9417-b9b2b0839a07
+
+	column 'Seuil IFM été'
+		dataType: double
+		formatString: 0.0
+		lineageTag: d238196d-9d0c-4842-ad49-7965f5864e2e
+		summarizeBy: none
+		sourceColumn: Seuil IFM été
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reco_ete = m
+		mode: import
+		source =
+				let
+				    // Seuils IFM testés pendant la saison Météo des forêts (4 juin - 1er octobre) ; 21,3 = seuil recommandé (≈ niveau 2 Météo des forêts, IFM médian 25,5)
+				    Source = #table({"Seuil IFM été"}, {{11.2}, {15}, {18}, {21.3}, {25}, {30}, {38}}),
+				    Types = Table.TransformColumnTypes(Source, {{"Seuil IFM été", type number}})
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
