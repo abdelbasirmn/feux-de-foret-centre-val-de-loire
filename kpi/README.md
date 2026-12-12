@@ -14,7 +14,8 @@ Ensemble : **22 780 €/an** (0,04 % du budget), 97 feux sur 163 et 882 ha sur 1
 | [02_fiches_indicateurs.md](02_fiches_indicateurs.md) | Jeu d'indicateurs, fiches en 9 rubriques + RACER, référence, bruit, seuils d'alerte, pre-mortem |
 | [03_attribution.md](03_attribution.md) | Plan d'attribution des deux recos (témoins, règle de lecture fixée à l'avance) |
 | [04_classement_roi.md](04_classement_roi.md) | Classement des objectifs, dossier ROI (coûts, bénéfices, statut, horizon, 3 scénarios, hypothèse critique, risques) |
-| [05_decisions_catalogue.md](05_decisions_catalogue.md) | Décisions, catalogue des indicateurs (définition, unité, lignée). Glossaire : [docs/glossaire.md](../docs/glossaire.md) |
+| [05_decisions_catalogue.md](05_decisions_catalogue.md) | Décisions, catalogue des indicateurs (définition, unité, lignée). Glossaire : [06_glossaire.md](06_glossaire.md) |
+| [06_glossaire.md](06_glossaire.md) | Glossaire : sources de données, vocabulaire de la méthode KPI, termes des deux recommandations |
 | [calculs/](calculs/) | Le script, ses entrées et ses résultats |
 
 ## Relancer le calcul
